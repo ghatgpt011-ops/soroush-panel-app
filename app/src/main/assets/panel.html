@@ -6,16 +6,15 @@
   <title>FONEX</title>
   <style>
     :root {
-      --bg: #050408;
-      --card: #0c0914;
-      --card-2: #120e1f;
-      --border: #261b42;
-      --purple: #9b5cff;
-      --purple-bright: #b887ff;
-      --purple-dim: #1b1133;
-      --text: #f2ecff;
-      --muted: #988bb8;
-      --danger: #e53958;
+      --bg: #030504;
+      --card: #080c0a;
+      --card-2: #0c120f;
+      --border: #16261c;
+      --green: #00d96c;
+      --green-dim: #082416;
+      --text: #e6f2eb;
+      --muted: #7a9485;
+      --danger: #e53948;
       --warn: #e6a100;
     }
     * { box-sizing: border-box; font-family: "Segoe UI", Tahoma, sans-serif; }
@@ -39,8 +38,8 @@
       font-size: 14px;
       font-weight: 800;
       letter-spacing: 0.3px;
-      color: var(--purple-bright);
-      border-bottom: 1px solid #201638;
+      color: var(--green);
+      border-bottom: 1px solid #122118;
       padding-bottom: 7px;
     }
     label {
@@ -51,16 +50,16 @@
     }
     input, textarea, select {
       width: 100%;
-      background: #07050d;
+      background: #040705;
       color: var(--text);
-      border: 1px solid #2c1f4d;
+      border: 1px solid #192d21;
       border-radius: 9px;
       padding: 9px 11px;
       font-size: 13px;
       outline: none;
     }
     input:focus, textarea:focus, select:focus {
-      border-color: var(--purple);
+      border-color: var(--green);
     }
     textarea.txt-box {
       min-height: 52px;
@@ -74,12 +73,12 @@
       font-size: 12px;
       font-weight: bold;
       cursor: pointer;
-      color: #fff;
-      background: var(--purple);
+      color: #031108;
+      background: var(--green);
     }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-dark { background: #140f24; color: var(--text); border: 1px solid #2d204f; }
-    .btn-purple { background: var(--purple); color: #ffffff; }
+    .btn-dark { background: #0e1611; color: var(--text); border: 1px solid #1b3023; }
+    .btn-green { background: var(--green); color: #031108; }
     .btn-warn { background: var(--warn); color: #120d00; }
     .btn-red { background: var(--danger); color: #fff; }
     .mini { width: auto; padding: 5px 10px; font-size: 11px; margin-top: 0; }
@@ -87,16 +86,16 @@
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .stat {
       background: var(--card-2);
-      border: 1px solid #23183d;
+      border: 1px solid #14241a;
       border-radius: 8px;
       padding: 8px;
       text-align: center;
     }
-    .stat .v { font-size: 15px; font-weight: 800; color: var(--purple-bright); }
+    .stat .v { font-size: 15px; font-weight: 800; color: var(--green); }
     .stat .k { font-size: 11px; color: var(--muted); margin-top: 2px; }
     .item {
       background: var(--card-2);
-      border: 1px solid #23183d;
+      border: 1px solid #14241a;
       border-radius: 8px;
       padding: 8px;
       margin-top: 8px;
@@ -104,11 +103,11 @@
       line-height: 1.7;
     }
     .item.active-acc {
-      border-color: var(--purple);
-      background: var(--purple-dim);
+      border-color: var(--green);
+      background: var(--green-dim);
     }
     .small { font-size: 12px; color: var(--muted); margin-top: 6px; word-break: break-word; }
-    .ok-txt { color: var(--purple-bright); font-size: 12px; margin-top: 6px; }
+    .ok-txt { color: var(--green); font-size: 12px; margin-top: 6px; }
     .dot {
       display: inline-block;
       width: 8px;
@@ -117,14 +116,14 @@
       margin-left: 6px;
       background: var(--warn);
     }
-    .dot.on { background: var(--purple); }
-    .top-tab { flex: 1; background: #100c1c; color: var(--muted); border: 1px solid #271b45; }
-    .top-tab.active { background: var(--purple); color: #ffffff; border-color: var(--purple); }
+    .dot.on { background: var(--green); }
+    .top-tab { flex: 1; background: #0a100c; color: var(--muted); border: 1px solid #18291e; }
+    .top-tab.active { background: var(--green); color: #031108; border-color: var(--green); }
     .chat-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; max-height: 105px; overflow-y: auto; }
-    .cbtn { background: #140f24; color: var(--text); border: 1px solid #2c1f4d; padding: 4px 8px; font-size: 11px; }
+    .cbtn { background: #0c140f; color: var(--text); border: 1px solid #1a2e21; padding: 4px 8px; font-size: 11px; }
     .preview-box {
-      background: #08060f;
-      border: 1px dashed #3a2866;
+      background: #050907;
+      border: 1px dashed #1d3827;
       border-radius: 8px;
       padding: 8px;
       margin-top: 8px;
@@ -140,17 +139,16 @@
     <div class="box">
       <div class="row" style="justify-content:space-between;">
         <div>
-          <div style="font-weight:800; font-size:15px; color:var(--purple-bright);">FONEX</div>
+          <div style="font-weight:800; font-size:15px; color:var(--green);">FONEX</div>
           <div id="connStatus" class="small"><span id="connDot" class="dot"></span>در حال اتصال به سرور...</div>
         </div>
-        <div class="small">پینگ: <b id="pingVal" style="color:var(--purple-bright);">-</b> | RAM: <b id="ramVal">-</b>%</div>
+        <div class="small">پینگ: <b id="pingVal" style="color:var(--green);">-</b> | RAM: <b id="ramVal">-</b>%</div>
       </div>
 
-      <label style="margin-top:8px;">آدرس سرور اجراکننده:</label>
+      <label style="margin-top:8px;">آدرس سرور اجراکننده (قابل تغییر):</label>
       <div class="row" style="margin-top:0;">
         <input id="serverUrlInp" type="text" dir="ltr" style="flex:1;" />
-        <button type="button" class="mini btn-purple" onclick="saveServerUrl()">اتصال</button>
-        <button type="button" class="mini btn-dark" onclick="pingServerNow()">تست اتصال</button>
+        <button type="button" class="mini btn-green" onclick="saveServerUrl()">اتصال</button>
       </div>
 
       <div class="grid-3" style="margin-top:8px;">
@@ -170,11 +168,11 @@
       <div id="codeWrap" style="display:none; margin-top:8px;">
         <label>کد تایید:</label>
         <input id="codeInp" type="text" placeholder="کد را وارد کنید" dir="ltr" />
-        <button class="btn-purple" onclick="verifyCode()">تایید کد</button>
+        <button class="btn-green" onclick="verifyCode()">تایید کد</button>
       </div>
       <div id="authMsg" class="small">-</div>
 
-      <div class="small" style="margin-top:10px; color:var(--purple-bright);">لیست اکانت‌های ثبت‌شده روی سرور (با حذف اپ، تسک‌ها روی سرور ادامه می‌دهند):</div>
+      <div class="small" style="margin-top:10px; color:var(--green);">لیست اکانت‌های ثبت‌شده روی سرور (با حذف اپ، تسک‌ها روی سرور ادامه می‌دهند):</div>
       <div id="accList"><div class="small">اکانتی ثبت نشده است.</div></div>
     </div>
 
@@ -208,7 +206,7 @@
         <div class="row">
           <div style="flex:1;">
             <label>سرعت / تاخیر پایدار (ms):</label>
-            <input id="spamSpeedInp" type="number" value="2000" min="40" />
+            <input id="spamSpeedInp" type="number" value="1000" min="40" />
           </div>
           <div style="flex:1;">
             <label>تعداد ارسال (0 = نامحدود):</label>
@@ -217,7 +215,7 @@
         </div>
 
         <div class="row" style="margin-top:10px;">
-          <button type="button" class="btn-purple" style="flex:1;" onclick="addSpamJob()">شروع اسپم</button>
+          <button type="button" class="btn-green" style="flex:1;" onclick="addSpamJob()">شروع اسپم</button>
           <button type="button" class="btn-dark" onclick="resetSpamForm()">افزودن اسپم جدید</button>
         </div>
         <div id="spamMsg" class="small"></div>
@@ -231,7 +229,7 @@
         <label>لینک پیام مبدا:</label>
         <div class="row">
           <input id="fwdLinkInp" type="text" placeholder="https://splus.ir/..." dir="ltr" style="flex:1;" />
-          <button type="button" class="mini btn-purple" onclick="findFwdMsg()">پیدا کردن پیام</button>
+          <button type="button" class="mini btn-green" onclick="findFwdMsg()">پیدا کردن پیام</button>
         </div>
 
         <div id="fwdPreview" class="preview-box">
@@ -240,7 +238,7 @@
           <label>محتوای پیام (قابل ویرایش قبل از تایید):</label>
           <textarea id="fwdMsgText" class="txt-box"></textarea>
           <div class="row">
-            <button type="button" class="mini btn-purple" onclick="confirmFwdMsg()">تایید محتوای پیام</button>
+            <button type="button" class="mini btn-green" onclick="confirmFwdMsg()">تایید محتوای پیام</button>
             <span id="fwdConfirmStatus" class="ok-txt" style="margin-top:0;"></span>
           </div>
         </div>
@@ -248,7 +246,7 @@
         <div class="row">
           <div style="flex:1;">
             <label>سرعت / تاخیر پایدار (ms):</label>
-            <input id="fwdSpeedInp" type="number" value="2000" min="40" />
+            <input id="fwdSpeedInp" type="number" value="1000" min="40" />
           </div>
           <div style="flex:1;">
             <label>تعداد ارسال (0 = نامحدود):</label>
@@ -257,7 +255,7 @@
         </div>
 
         <div class="row" style="margin-top:10px;">
-          <button type="button" class="btn-purple" style="flex:1;" onclick="addForwardJob()">شروع فوروارد</button>
+          <button type="button" class="btn-green" style="flex:1;" onclick="addForwardJob()">شروع فوروارد</button>
           <button type="button" class="btn-dark" onclick="resetForwardForm()">افزودن فوروارد جدید</button>
         </div>
         <div id="fwdMsg" class="small"></div>
@@ -268,7 +266,7 @@
         <label>لینک پیام:</label>
         <div class="row">
           <input id="replyLinkInp" type="text" placeholder="https://splus.ir/..." dir="ltr" style="flex:1;" />
-          <button type="button" class="mini btn-purple" onclick="findReplyMsg()">پیدا کردن پیام</button>
+          <button type="button" class="mini btn-green" onclick="findReplyMsg()">پیدا کردن پیام</button>
         </div>
 
         <div id="replyPreview" class="preview-box">
@@ -277,7 +275,7 @@
           <label>محتوای پیام لینک:</label>
           <textarea id="replySourceText" class="txt-box" placeholder="محتوای پیام..."></textarea>
           <div class="row">
-            <button type="button" class="mini btn-purple" onclick="confirmReplySource()">تایید محتوای پیام</button>
+            <button type="button" class="mini btn-green" onclick="confirmReplySource()">تایید محتوای پیام</button>
             <span id="replySourceStatus" class="ok-txt" style="margin-top:0;"></span>
           </div>
         </div>
@@ -293,7 +291,7 @@
         <div class="row">
           <div style="flex:1;">
             <label>سرعت / تاخیر پایدار (ms):</label>
-            <input id="replySpeedInp" type="number" value="2000" min="40" />
+            <input id="replySpeedInp" type="number" value="1000" min="40" />
           </div>
           <div style="flex:1;">
             <label>تعداد ارسال (0 = نامحدود):</label>
@@ -302,7 +300,7 @@
         </div>
 
         <div class="row" style="margin-top:10px;">
-          <button type="button" class="btn-purple" style="flex:1;" onclick="addReplyJob()">شروع ریپلای</button>
+          <button type="button" class="btn-green" style="flex:1;" onclick="addReplyJob()">شروع ریپلای</button>
           <button type="button" class="btn-dark" onclick="resetReplyForm()">افزودن ریپلای</button>
         </div>
         <div id="replyMsg" class="small"></div>
@@ -337,21 +335,7 @@
       if (!raw || !raw.startsWith("http")) return;
       API_BASE = raw;
       try { localStorage.setItem("fonex_server_url", raw); } catch (e) {}
-      pingServerNow();
-    }
-
-    async function pingServerNow() {
-      const t0 = performance.now();
-      document.getElementById("connStatus").innerHTML = '<span id="connDot" class="dot"></span>در حال بررسی اتصال به سرور...';
-      try {
-        await fetch(API_BASE + "/ping", { cache: "no-store" });
-        const ms = Math.max(1, Math.round(performance.now() - t0));
-        document.getElementById("pingVal").innerText = ms + " ms";
-        await pollState();
-      } catch (e) {
-        document.getElementById("connDot").className = "dot";
-        document.getElementById("connStatus").innerHTML = '<span id="connDot" class="dot"></span>سرور پاسخ نداد (احتمال بیدار شدن یا قطع موقت)';
-      }
+      pollState();
     }
 
     let mode = "spam";
@@ -498,7 +482,7 @@
       document.getElementById("replyPreview").style.display = "none";
       document.getElementById("replySourceStatus").innerText = "";
       resetSingleFieldList("replyTextsList", "متن ریپلای را وارد کنید...");
-      document.getElementById("replySpeedInp").value = "2000";
+      document.getElementById("replySpeedInp").value = "1000";
       document.getElementById("replyMaxInp").value = "0";
       replyConfirmed = false;
       replyMeta = { chat_id: "", channel_name: "", msg_id: 0, text: "", link: "" };
@@ -604,7 +588,7 @@
       const msgEl = document.getElementById("spamMsg");
       const accKey = lastState.active_acc_key || "";
       const target = document.getElementById("spamTargetInp").value.trim();
-      const speedMs = Number(document.getElementById("spamSpeedInp").value || 2000);
+      const speedMs = Number(document.getElementById("spamSpeedInp").value || 1000);
       const maxCount = Number(document.getElementById("spamMaxInp").value || 0);
       const texts = collectTexts("spamTextsList");
 
@@ -621,7 +605,7 @@
       const msgEl = document.getElementById("fwdMsg");
       const accKey = lastState.active_acc_key || "";
       const target = document.getElementById("fwdTargetInp").value.trim();
-      const speedMs = Number(document.getElementById("fwdSpeedInp").value || 2000);
+      const speedMs = Number(document.getElementById("fwdSpeedInp").value || 1000);
       const maxCount = Number(document.getElementById("fwdMaxInp").value || 0);
       const linkVal = document.getElementById("fwdLinkInp").value.trim();
       const curTxt = document.getElementById("fwdMsgText").value.trim();
@@ -641,7 +625,7 @@
       const msgEl = document.getElementById("replyMsg");
       const accKey = lastState.active_acc_key || "";
       const linkVal = document.getElementById("replyLinkInp").value.trim();
-      const speedMs = Number(document.getElementById("replySpeedInp").value || 2000);
+      const speedMs = Number(document.getElementById("replySpeedInp").value || 1000);
       const maxCount = Number(document.getElementById("replyMaxInp").value || 0);
       const sourceTxt = document.getElementById("replySourceText").value.trim();
 
@@ -693,12 +677,12 @@
           return `<div class="item ${isAct ? "active-acc" : ""}">
             <div class="row" style="justify-content:space-between;">
               <div>
-                <b style="color:${isAct ? "var(--purple-bright)" : "var(--text)"};">${esc(a.name || a.phone || a.key)}</b>
+                <b style="color:${isAct ? "var(--green)" : "var(--text)"};">${esc(a.name || a.phone || a.key)}</b>
                 <span class="small">(${esc(a.phone || "")})</span>
-                <span class="small" style="color:${a.connected ? "var(--purple-bright)" : "var(--warn)"};">• ${a.connected ? "متصل روی سرور" : "در حال اتصال"}</span>
+                <span class="small" style="color:${a.connected ? "var(--green)" : "var(--warn)"};">• ${a.connected ? "متصل روی سرور" : "در حال اتصال"}</span>
               </div>
               <div class="row">
-                ${!isAct ? `<button type="button" class="mini btn-purple" onclick="switchAcc('${esc(a.key)}')">سوئیچ نمایشی</button>` : `<span class="ok-txt" style="margin-top:0;">در حال نمایش</span>`}
+                ${!isAct ? `<button type="button" class="mini btn-green" onclick="switchAcc('${esc(a.key)}')">سوئیچ نمایشی</button>` : `<span class="ok-txt" style="margin-top:0;">در حال نمایش</span>`}
                 <button type="button" class="mini btn-red" onclick="delAcc(${idx})">حذف</button>
               </div>
             </div>
@@ -713,12 +697,12 @@
         jobsEl.innerHTML = jobs.map(j => {
           const modeLabel = j.mode === "forward" ? "فوروارد" : (j.mode === "reply" ? "ریپلای" : "اسپم");
           const msgTag = j.mode === "reply" && j.msg_id ? ` | پیام #${j.msg_id}` : "";
-          const spdTag = j.speed_ms ? ` | سرعت: ${j.speed_ms}ms` : "";
+          const spdTag = j.speed_ms ? ` | سرعت ثابت: ${j.speed_ms}ms` : "";
           return `<div class="item">
             <div class="row" style="justify-content:space-between;">
-              <div><b>#${esc(j.id)} [${modeLabel}]</b> — اکانت: <b style="color:var(--purple-bright);">${esc(j.acc_label || j.acc_key)}</b></div>
+              <div><b>#${esc(j.id)} [${modeLabel}]</b> — اکانت: <b style="color:var(--green);">${esc(j.acc_label || j.acc_key)}</b></div>
               <div class="row">
-                <button type="button" class="mini ${j.running ? "btn-warn" : "btn-purple"}" onclick="ctrlJob('${esc(j.id)}','toggle')">${j.running ? "توقف" : "ادامه"}</button>
+                <button type="button" class="mini ${j.running ? "btn-warn" : "btn-green"}" onclick="ctrlJob('${esc(j.id)}','toggle')">${j.running ? "توقف" : "ادامه"}</button>
                 <button type="button" class="mini btn-red" onclick="ctrlJob('${esc(j.id)}','delete')">حذف</button>
               </div>
             </div>
@@ -733,12 +717,10 @@
       if (isPolling) return;
       isPolling = true;
       try {
-        const t0 = performance.now();
         const data = await api("/api/state");
-        const rtt = Math.max(1, Math.round(performance.now() - t0));
-        lastState = { ...lastState, ...data, ping: data.ping || (rtt + " ms") };
+        lastState = { ...lastState, ...data };
         document.getElementById("connDot").className = "dot on";
-        document.getElementById("connStatus").innerHTML = '<span id="connDot" class="dot on"></span>متصل به سرور khafan2';
+        document.getElementById("connStatus").innerHTML = '<span id="connDot" class="dot on"></span>متصل به سرور';
         renderUI();
       } catch (e) {
         document.getElementById("connDot").className = "dot";
@@ -749,7 +731,7 @@
     }
 
     pollState();
-    setInterval(pollState, 2500);
+    setInterval(pollState, 2200);
   </script>
 </body>
 </html>
