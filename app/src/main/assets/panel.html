@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FONEX</title>
+  <title>Server on</title>
   <style>
     :root {
       --bg: #050505;
@@ -92,8 +92,16 @@
       padding: 8px;
       text-align: center;
     }
-    .stat .v { font-size: 15px; font-weight: 800; color: var(--yellow); }
+    .stat .v { font-size: 15px; font-weight: 800; color: var(--yellow); transition: transform 0.2s ease, color 0.2s ease; }
     .stat .k { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .live-pill {
+      display: inline-block;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .live-tick {
+      transform: scale(1.12);
+      color: var(--yellow-bright) !important;
+    }
     .item {
       background: var(--card-2);
       border: 1px solid #2a2108;
@@ -189,17 +197,21 @@
     <div class="box">
       <div class="row" style="justify-content:space-between;">
         <div>
-          <div style="font-weight:800; font-size:15px; color:var(--yellow);">FONEX</div>
+          <div style="font-weight:800; font-size:15px; color:var(--yellow);">Server on</div>
           <div id="connStatus" class="small"><span id="connDot" class="dot"></span>در حال اتصال به سرور...</div>
         </div>
-        <div class="small">پینگ: <b id="pingVal" style="color:var(--yellow);">-</b> | RAM: <b id="ramVal">-</b>%</div>
+        <div class="small" style="text-align:left;">
+          پینگ: <b id="pingVal" class="live-pill" style="color:var(--yellow);">-</b> |
+          CPU: <b id="cpuVal" class="live-pill" style="color:var(--yellow);">-</b>% |
+          RAM: <b id="ramVal" class="live-pill" style="color:var(--yellow);">-</b>%
+        </div>
       </div>
       <div class="small" style="color:var(--muted);">کنترل‌کننده سرور: <span dir="ltr" style="color:var(--yellow);">https://khafan2.onrender.com</span></div>
       <div class="small" style="color:var(--muted);">با بستن یا حذف اپ، دستورها روی سرور به کار خود ادامه می‌دهند.</div>
       <div class="grid-3" style="margin-top:8px;">
-        <div class="stat"><div id="runCnt" class="v">0</div><div class="k">فعال روی سرور</div></div>
-        <div class="stat"><div id="okCnt" class="v">0</div><div class="k">ارسال موفق</div></div>
-        <div class="stat"><div id="replyCnt" class="v">0</div><div class="k">ریپلای فعال</div></div>
+        <div class="stat"><div id="runCnt" class="v live-pill">0</div><div class="k">فعال روی سرور</div></div>
+        <div class="stat"><div id="okCnt" class="v live-pill">0</div><div class="k">ارسال موفق</div></div>
+        <div class="stat"><div id="replyCnt" class="v live-pill">0</div><div class="k">ریپلای فعال</div></div>
       </div>
     </div>
 
@@ -385,6 +397,19 @@
 
     function esc(s) {
       return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function setLiveVal(id, newVal) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const strVal = String(newVal ?? "-");
+      if (el.innerText !== strVal) {
+        el.innerText = strVal;
+        el.classList.remove("live-tick");
+        void el.offsetWidth;
+        el.classList.add("live-tick");
+        setTimeout(() => el.classList.remove("live-tick"), 240);
+      }
     }
 
     function initialLetter(name, phone) {
@@ -708,12 +733,13 @@
       const activeJobsCnt = jobs.filter(j => j.running).length;
       const activeReplyCnt = jobs.filter(j => j.running && j.mode === "reply").length;
 
-      document.getElementById("pingVal").innerText = lastState.ping || "-";
-      document.getElementById("ramVal").innerText = lastState.ram ?? "-";
+      setLiveVal("pingVal", lastState.ping || "-");
+      setLiveVal("cpuVal", lastState.cpu ?? "-");
+      setLiveVal("ramVal", lastState.ram ?? "-");
       document.getElementById("authMsg").innerText = lastState.auth_msg || "";
-      document.getElementById("runCnt").innerText = activeJobsCnt;
-      document.getElementById("okCnt").innerText = jobs.reduce((s, j) => s + (Number(j.ok) || 0), 0);
-      document.getElementById("replyCnt").innerText = activeReplyCnt;
+      setLiveVal("runCnt", activeJobsCnt);
+      setLiveVal("okCnt", jobs.reduce((s, j) => s + (Number(j.ok) || 0), 0));
+      setLiveVal("replyCnt", activeReplyCnt);
 
       const accEl = document.getElementById("accList");
       if (!accs.length) {
@@ -781,8 +807,10 @@
       if (isPolling) return;
       isPolling = true;
       try {
+        const t0 = performance.now();
         const data = await api("/api/state");
-        lastState = { ...lastState, ...data };
+        const rtt = Math.max(1, Math.round(performance.now() - t0));
+        lastState = { ...lastState, ...data, ping: `${rtt} ms` };
         document.getElementById("connDot").className = "dot on";
         document.getElementById("connStatus").innerHTML = '<span id="connDot" class="dot on"></span>متصل به سرور khafan2';
         renderUI();
