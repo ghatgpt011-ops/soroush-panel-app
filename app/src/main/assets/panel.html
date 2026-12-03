@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Server on</title>
+  <title>Server on // Telegram</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@500;700;800&family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -13,10 +13,8 @@
       --bg-surface: rgba(16, 15, 12, 0.88);
       --bg-card-white: #faf8f2;
       --bg-card-white-2: #f1ede2;
-      --bg-dark-inner: #12110d;
       --yellow: #f5b800;
       --yellow-hot: #ffd633;
-      --yellow-soft: rgba(245, 184, 0, 0.16);
       --white: #ffffff;
       --ink-dark: #14120c;
       --ink-muted-dark: #5c5543;
@@ -44,7 +42,6 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* بوم پس‌زمینه متحرک مهندسی سرور */
     #serverBgCanvas {
       position: fixed;
       inset: 0;
@@ -68,11 +65,10 @@
     #mainPanel {
       position: relative;
       z-index: 2;
-      max-width: 530px;
+      max-width: 540px;
       margin: 0 auto;
     }
 
-    /* کارت‌های اصلی ماژول سرور */
     .box {
       position: relative;
       margin: 0 auto 14px;
@@ -87,7 +83,6 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
 
-    /* کارت سفید کنتراست بالا برای بخش کلیدی */
     .box-white {
       background: linear-gradient(165deg, var(--bg-card-white) 0%, var(--bg-card-white-2) 100%);
       color: var(--ink-dark);
@@ -97,7 +92,6 @@
         0 0 0 1px rgba(255, 255, 255, 0.45) inset;
     }
 
-    /* پیچ‌های صنعتی گوشه کارت */
     .box::before,
     .box::after {
       content: "";
@@ -112,7 +106,6 @@
     .box::before { right: 10px; }
     .box::after { left: 10px; }
 
-    /* هدر برند و سرور */
     .hero-top {
       display: flex;
       align-items: flex-start;
@@ -152,7 +145,6 @@
       border-radius: 5px;
     }
 
-    /* متریک‌های زنده پینگ، CPU و RAM */
     .telemetry-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -217,7 +209,6 @@
       transition: width 0.35s ease;
     }
 
-    /* تیترهای بخش‌ها */
     h3.panel-title {
       margin: 0 0 12px;
       font-size: 15px;
@@ -274,7 +265,7 @@
       padding: 10px 12px;
       font-size: 13px;
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     input:focus, textarea:focus, select:focus {
@@ -290,13 +281,6 @@
       border: 1.5px solid rgba(20, 18, 12, 0.2);
     }
 
-    .box-white input:focus,
-    .box-white textarea:focus,
-    .box-white select:focus {
-      border-color: var(--ink-dark);
-      box-shadow: 0 0 0 3px rgba(245, 184, 0, 0.35);
-    }
-
     textarea.txt-box {
       min-height: 56px;
       margin-top: 6px;
@@ -304,7 +288,6 @@
       line-height: 1.65;
     }
 
-    /* دکمه‌های مهندسی */
     button {
       border: 0;
       border-radius: 10px;
@@ -315,16 +298,12 @@
       color: var(--ink-dark);
       background: linear-gradient(135deg, var(--yellow-hot) 0%, var(--yellow) 100%);
       box-shadow: 0 4px 12px rgba(245, 184, 0, 0.25);
-      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+      transition: transform 0.14s ease, filter 0.14s ease;
     }
 
     button:hover {
       filter: brightness(1.04);
       transform: translateY(-1px);
-    }
-
-    button:active {
-      transform: translateY(0);
     }
 
     button:disabled {
@@ -385,7 +364,6 @@
       gap: 8px;
     }
 
-    /* باکس‌های آمار سفید و زرد */
     .stat {
       background: var(--white);
       color: var(--ink-dark);
@@ -401,7 +379,6 @@
       font-size: 20px;
       font-weight: 700;
       color: var(--ink-dark);
-      transition: transform 0.2s ease, color 0.2s ease;
     }
 
     .stat .k {
@@ -421,7 +398,6 @@
       color: var(--yellow) !important;
     }
 
-    /* آیتم‌های لیست اکانت و تسک */
     .item {
       background: #11100c;
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -521,11 +497,11 @@
       box-shadow: 0 0 10px #16c765;
     }
 
-    /* تب‌های سه گانه */
+    /* چهار تب کنار هم */
     .tabs-bar {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
       background: #0b0a08;
       padding: 5px;
       border-radius: 12px;
@@ -537,8 +513,8 @@
       color: var(--muted-light);
       border: 1px solid transparent;
       box-shadow: none;
-      padding: 9px 6px;
-      font-size: 12px;
+      padding: 9px 4px;
+      font-size: 11.5px;
       font-weight: 800;
       border-radius: 9px;
     }
@@ -584,7 +560,22 @@
       display: none;
     }
 
-    /* ترمینال سرور */
+    .remote-group-card {
+      background: var(--white);
+      color: var(--ink-dark);
+      border: 2px solid var(--yellow);
+      border-radius: 12px;
+      padding: 11px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .remote-res-list {
+      margin-top: 9px;
+      max-height: 190px;
+      overflow-y: auto;
+    }
+
     .terminal-wrap {
       background: #060605;
       border: 1.5px solid rgba(245, 184, 0, 0.45);
@@ -664,18 +655,18 @@
 
   <div id="mainPanel">
 
-    <!-- هدر مانیتورینگ سرور -->
+    <!-- هدر مانیتورینگ سرور تلگرام -->
     <div class="box">
       <div class="hero-top">
         <div>
           <div class="brand-badge">
             <span class="brand-title">Server on</span>
-            <span class="brand-tag">NODE // 24-7</span>
+            <span class="brand-tag">TG // 24-7</span>
           </div>
-          <div id="connStatus" class="small" style="margin-top:8px;"><span id="connDot" class="dot"></span>در حال اتصال به سرور...</div>
+          <div id="connStatus" class="small" style="margin-top:8px;"><span id="connDot" class="dot"></span>در حال اتصال به سرور تلگرام...</div>
         </div>
         <div class="server-url-pill">
-          میزبان: <span dir="ltr">https://khafan2.onrender.com</span>
+          میزبان: <span dir="ltr" id="serverUrlLabel">https://khafan2.onrender.com</span>
         </div>
       </div>
 
@@ -697,54 +688,62 @@
         </div>
       </div>
 
-      <div class="small" style="margin-top:8px; color:var(--muted-light);">با بستن یا حذف اپلیکیشن، پردازش‌ها و صف‌ها مستقل روی هسته سرور ادامه می‌یابند.</div>
-
       <div class="grid-3" style="margin-top:10px;">
-        <div class="stat"><div id="runCnt" class="v live-pill">0</div><div class="k">فعال روی سرور</div></div>
+        <div class="stat"><div id="accCnt" class="v live-pill">0</div><div class="k">اکانت تلگرام</div></div>
+        <div class="stat"><div id="runCnt" class="v live-pill">0</div><div class="k">تسک فعال</div></div>
         <div class="stat"><div id="okCnt" class="v live-pill">0</div><div class="k">ارسال موفق</div></div>
-        <div class="stat"><div id="replyCnt" class="v live-pill">0</div><div class="k">ریپلای فعال</div></div>
       </div>
     </div>
 
-    <!-- اتصال اکانت سروش به سرور (کارت سفید کنتراست بالا) -->
+    <!-- اتصال اکانت‌های تلگرام به سرور -->
     <div class="box box-white">
-      <h3 class="panel-title">اتصال اکانت سروش به سرور</h3>
-      <label>شماره تلفن:</label>
+      <h3 class="panel-title">اتصال اکانت‌های تلگرام به سرور</h3>
+      <label>شماره تلفن تلگرام:</label>
       <div class="row" style="margin-top:0;">
         <input id="phoneInp" type="text" placeholder="+98912..." dir="ltr" style="flex:1;" />
         <button id="sendPhoneBtn" class="btn-yellow" onclick="sendPhone()">ارسال کد</button>
       </div>
 
       <div id="codeWrap" style="display:none; margin-top:8px;">
-        <label>کد تایید:</label>
+        <label>کد تایید تلگرام:</label>
         <div class="row" style="margin-top:0;">
-          <input id="codeInp" type="text" placeholder="کد را وارد کنید" dir="ltr" style="flex:1;" />
+          <input id="codeInp" type="text" placeholder="کد ۵ رقمی تلگرام" dir="ltr" style="flex:1;" />
           <button class="btn-dark" onclick="verifyCode()">تایید کد</button>
         </div>
       </div>
+
+      <div id="twoFaWrap" style="display:none; margin-top:8px;">
+        <label>رمز تایید دومرحله‌ای (2FA):</label>
+        <div class="row" style="margin-top:0;">
+          <input id="twoFaInp" type="password" placeholder="رمز دومرحله‌ای اکانت" dir="ltr" style="flex:1;" />
+          <button class="btn-yellow" onclick="verifyTwoFa()">تایید رمز</button>
+        </div>
+      </div>
+
       <div id="authMsg" class="small">-</div>
 
-      <div class="small" style="margin-top:11px; font-weight:800; color:var(--ink-dark);">اکانت‌های ثبت‌شده روی سرور:</div>
+      <div class="small" style="margin-top:11px; font-weight:800; color:var(--ink-dark);">اکانت‌های ثبت‌شده روی سرور (<span id="accBadgeCount">0</span> اکانت):</div>
       <div id="accList"><div class="small">اکانتی ثبت نشده است.</div></div>
     </div>
 
-    <!-- سه تب کنار هم: ارسال پیام / فوروارد / ریپلای -->
+    <!-- چهار تب کنار هم: ارسال پیام / فوروارد / ریپلای / ریموت -->
     <div class="box">
       <div class="tabs-bar">
         <button type="button" id="tabSpam" class="top-tab active" onclick="setMode('spam')">ارسال پیام</button>
         <button type="button" id="tabForward" class="top-tab" onclick="setMode('forward')">فوروارد</button>
         <button type="button" id="tabReply" class="top-tab" onclick="setMode('reply')">ریپلای</button>
+        <button type="button" id="tabRemote" class="top-tab" onclick="setMode('remote')">ریموت</button>
       </div>
 
-      <div class="row" style="margin-top:10px;">
+      <div id="chatPickerRow" class="row" style="margin-top:10px;">
         <button type="button" class="mini btn-dark" onclick="fetchChats('group')">دریافت گروه</button>
         <button type="button" class="mini btn-dark" onclick="fetchChats('private')">دریافت شخصی</button>
       </div>
       <div id="chatsBox" class="chat-list"></div>
 
-      <!-- بخش ارسال پیام -->
+      <!-- بخش ۱: ارسال پیام -->
       <div id="spamSection">
-        <label>مقصد ارسال پیام:</label>
+        <label>مقصد ارسال پیام (یوزرنیم، لینک یا آیدی):</label>
         <input id="spamTargetInp" type="text" placeholder="گروه یا پی‌وی را انتخاب یا وارد کنید" />
 
         <div class="row" style="justify-content:space-between;">
@@ -773,14 +772,14 @@
         <div id="spamMsg" class="small"></div>
       </div>
 
-      <!-- بخش فوروارد -->
+      <!-- بخش ۲: فوروارد -->
       <div id="forwardSection" style="display:none;">
         <label>مقصد فوروارد:</label>
         <input id="fwdTargetInp" type="text" placeholder="مقصد را انتخاب یا وارد کنید" />
 
-        <label>لینک پیام مبدا:</label>
+        <label>لینک پیام مبدا تلگرام:</label>
         <div class="row">
-          <input id="fwdLinkInp" type="text" placeholder="https://splus.ir/..." dir="ltr" style="flex:1;" />
+          <input id="fwdLinkInp" type="text" placeholder="https://t.me/..." dir="ltr" style="flex:1;" />
           <button type="button" class="mini btn-yellow" onclick="findFwdMsg()">پیدا کردن پیام</button>
         </div>
 
@@ -813,11 +812,11 @@
         <div id="fwdMsg" class="small"></div>
       </div>
 
-      <!-- بخش ریپلای -->
+      <!-- بخش ۳: ریپلای -->
       <div id="replySection" style="display:none;">
-        <label>لینک پیام:</label>
+        <label>لینک پیام تلگرام:</label>
         <div class="row">
-          <input id="replyLinkInp" type="text" placeholder="https://splus.ir/..." dir="ltr" style="flex:1;" />
+          <input id="replyLinkInp" type="text" placeholder="https://t.me/..." dir="ltr" style="flex:1;" />
           <button type="button" class="mini btn-yellow" onclick="findReplyMsg()">پیدا کردن پیام</button>
         </div>
 
@@ -857,6 +856,31 @@
         </div>
         <div id="replyMsg" class="small"></div>
       </div>
+
+      <!-- بخش ۴: ریموت (عضویت هم‌زمان همه اکانت‌ها در گپ) -->
+      <div id="remoteSection" style="display:none;">
+        <label>لینک گپ یا کانال تلگرام (عمومی یا خصوصی):</label>
+        <div class="row">
+          <input id="remoteLinkInp" type="text" placeholder="https://t.me/+... یا https://t.me/groupname" dir="ltr" style="flex:1;" />
+          <button type="button" class="mini btn-yellow" onclick="inspectRemoteLink()">بررسی لینک</button>
+        </div>
+
+        <div id="remoteGroupCard" class="remote-group-card">
+          <div style="font-size:13px; font-weight:900; color:var(--ink-dark);">نام گروه: <span id="remoteGroupTitle" style="color:#b58500;">-</span></div>
+          <div class="small" style="margin-top:3px; color:var(--ink-muted-dark);">نوع: <b id="remoteGroupType">-</b> | اعضا: <b id="remoteGroupMembers">-</b></div>
+          <div class="row" style="margin-top:8px;">
+            <button type="button" class="mini btn-dark" onclick="confirmRemoteGroup()">تایید همین گروه است ✓</button>
+            <span id="remoteConfirmBadge" class="ok-txt" style="margin-top:0;"></span>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:12px;">
+          <button type="button" id="remoteJoinBtn" class="btn-yellow" style="flex:1;" onclick="joinAllAccountsRemote()">عضو شدن همه اکانت‌ها (هم‌زمان)</button>
+          <button type="button" class="btn-dark" onclick="resetRemoteForm()">پاک کردن</button>
+        </div>
+        <div id="remoteStatusMsg" class="small"></div>
+        <div id="remoteResultsList" class="remote-res-list"></div>
+      </div>
     </div>
 
     <!-- لیست تسک‌های ثبت‌شده روی سرور -->
@@ -865,7 +889,7 @@
       <div id="jobsList"><div class="small">تسکی ثبت نشده است.</div></div>
     </div>
 
-    <!-- ترمینال زنده خود سرور در پایین پنل -->
+    <!-- ترمینال زنده خود سرور -->
     <div class="box">
       <div class="row" style="justify-content:space-between; margin-top:0;">
         <h3 class="panel-title" style="border-bottom:0; margin-bottom:0; padding-bottom:0;">ترمینال زنده سرور</h3>
@@ -874,16 +898,15 @@
       <div class="terminal-wrap">
         <div class="terminal-head">
           <div class="term-dots"><span></span><span></span><span></span></div>
-          <div class="term-tag">stdout // server-on.log</div>
+          <div class="term-tag">stdout // tg-server.log</div>
         </div>
-        <div id="serverTerminal" class="terminal-box">[boot] waiting for server logs...</div>
+        <div id="serverTerminal" class="terminal-box">[boot] waiting for telegram server logs...</div>
       </div>
     </div>
 
   </div>
 
   <script>
-    /* انیمیشن هندسی و هسته سرور در پس‌زمینه */
     (function initServerGeometryBg() {
       const canvas = document.getElementById("serverBgCanvas");
       if (!canvas) return;
@@ -921,15 +944,8 @@
           else ctx.lineTo(px, py);
         }
         ctx.closePath();
-        if (fill) {
-          ctx.fillStyle = fill;
-          ctx.fill();
-        }
-        if (stroke) {
-          ctx.strokeStyle = stroke;
-          ctx.lineWidth = lineWidth || 1;
-          ctx.stroke();
-        }
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lineWidth || 1; ctx.stroke(); }
         ctx.restore();
       }
 
@@ -981,26 +997,18 @@
         t += 1;
         ctx.clearRect(0, 0, w, h);
 
-        // شبکه مختصات مهندسی کم‌رنگ
         ctx.save();
         ctx.strokeStyle = "rgba(255, 255, 255, 0.035)";
         ctx.lineWidth = 1;
         const step = 44;
         for (let x = (t * 0.15) % step; x < w; x += step) {
-          ctx.beginPath();
-          ctx.moveTo(x, 0);
-          ctx.lineTo(x, h);
-          ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
         }
         for (let y = (t * 0.1) % step; y < h; y += step) {
-          ctx.beginPath();
-          ctx.moveTo(0, y);
-          ctx.lineTo(w, y);
-          ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
         }
         ctx.restore();
 
-        // هسته چرخان سرور در مرکز صفحه
         const cx = w * 0.5;
         const cy = h * 0.34;
         const baseR = Math.min(w, h) * 0.36;
@@ -1009,7 +1017,6 @@
         drawPolygon(cx, cy, baseR * 0.78, 8, -t * 0.0038, "rgba(255, 255, 255, 0.14)", 1.1, null);
         drawPolygon(cx, cy, baseR * 0.54, 6, t * 0.0052, "rgba(245, 184, 0, 0.22)", 1.5, "rgba(245, 184, 0, 0.025)");
 
-        // حلقه خط‌چین چرخان
         ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(-t * 0.004);
@@ -1021,7 +1028,6 @@
         ctx.stroke();
         ctx.restore();
 
-        // گره‌های مداری سرور روی حلقه بیرونی
         for (let i = 0; i < 6; i++) {
           const ang = t * 0.0025 + (i * Math.PI * 2) / 6;
           const nx = cx + Math.cos(ang) * baseR;
@@ -1034,7 +1040,6 @@
           ctx.restore();
         }
 
-        // مکعب‌های سه‌بعدی چرخان در گوشه‌ها
         cubes.forEach(cb => {
           const bob = Math.sin(t * 0.02 + cb.phase) * 8;
           drawWireCube(w * cb.rx, h * cb.ry + bob, cb.size, t * cb.speed + cb.phase, cb.color);
@@ -1047,6 +1052,7 @@
 
     const SERVER_URL = "https://khafan2.onrender.com";
     const API_BASE = SERVER_URL;
+    document.getElementById("serverUrlLabel").innerText = SERVER_URL;
 
     let mode = "spam";
     let isPolling = false;
@@ -1057,6 +1063,9 @@
 
     let replyConfirmed = false;
     let replyMeta = { chat_id: "", channel_name: "", msg_id: 0, text: "", link: "" };
+
+    let remoteConfirmed = false;
+    let remoteMeta = { title: "", link: "" };
 
     function esc(s) {
       return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -1130,10 +1139,15 @@
       document.getElementById("tabSpam").className = "top-tab" + (m === "spam" ? " active" : "");
       document.getElementById("tabForward").className = "top-tab" + (m === "forward" ? " active" : "");
       document.getElementById("tabReply").className = "top-tab" + (m === "reply" ? " active" : "");
+      document.getElementById("tabRemote").className = "top-tab" + (m === "remote" ? " active" : "");
 
       document.getElementById("spamSection").style.display = m === "spam" ? "block" : "none";
       document.getElementById("forwardSection").style.display = m === "forward" ? "block" : "none";
       document.getElementById("replySection").style.display = m === "reply" ? "block" : "none";
+      document.getElementById("remoteSection").style.display = m === "remote" ? "block" : "none";
+
+      document.getElementById("chatPickerRow").style.display = m === "remote" ? "none" : "flex";
+      document.getElementById("chatsBox").style.display = m === "remote" ? "none" : "flex";
     }
 
     function fillTargetInput(val) {
@@ -1152,7 +1166,7 @@
       const p = document.getElementById("phoneInp").value.trim();
       if (!p) return;
       document.getElementById("codeWrap").style.display = "block";
-      document.getElementById("authMsg").innerText = "در حال ارسال کد از سرور...";
+      document.getElementById("authMsg").innerText = "در حال ارسال کد تلگرام از سرور...";
       await api("/api/send_phone?phone=" + encodeURIComponent(p));
       await pollState();
     }
@@ -1164,6 +1178,16 @@
       await api("/api/verify_code?code=" + encodeURIComponent(c));
       document.getElementById("codeInp").value = "";
       document.getElementById("codeWrap").style.display = "none";
+      await pollState();
+    }
+
+    async function verifyTwoFa() {
+      const pw = document.getElementById("twoFaInp").value.trim();
+      if (!pw) return;
+      document.getElementById("authMsg").innerText = "در حال تایید رمز دومرحله‌ای...";
+      await api("/api/verify_code?password=" + encodeURIComponent(pw));
+      document.getElementById("twoFaInp").value = "";
+      document.getElementById("twoFaWrap").style.display = "none";
       await pollState();
     }
 
@@ -1195,6 +1219,98 @@
       } catch (e) {
         box.innerHTML = '<span class="small">خطا در دریافت لیست</span>';
       }
+    }
+
+    /* توابع بخش ریموت */
+    async function inspectRemoteLink() {
+      const link = document.getElementById("remoteLinkInp").value.trim();
+      const statusEl = document.getElementById("remoteStatusMsg");
+      if (!link) {
+        statusEl.innerText = "ابتدا لینک گروه تلگرام را وارد کنید.";
+        return;
+      }
+      remoteConfirmed = false;
+      document.getElementById("remoteConfirmBadge").innerText = "";
+      document.getElementById("remoteResultsList").innerHTML = "";
+      statusEl.innerText = "در حال بررسی لینک و دریافت نام گروه از تلگرام...";
+
+      try {
+        const accKey = lastState.active_acc_key || "";
+        const data = await api(`/api/remote_inspect?link=${encodeURIComponent(link)}&acc_key=${encodeURIComponent(accKey)}`);
+        if (!data.ok) {
+          document.getElementById("remoteGroupCard").style.display = "none";
+          statusEl.innerText = data.msg || "گروه پیدا نشد.";
+          return;
+        }
+        remoteMeta = { title: data.title || "", link: data.link || link };
+        document.getElementById("remoteGroupTitle").innerText = data.title || "-";
+        document.getElementById("remoteGroupType").innerText = data.type_label || "-";
+        document.getElementById("remoteGroupMembers").innerText = data.members_count ? `${data.members_count} نفر` : "نامشخص";
+        document.getElementById("remoteGroupCard").style.display = "block";
+        statusEl.innerText = "نام گروه نمایش داده شد؛ اگر درست است روی «تایید همین گروه است» بزن.";
+      } catch (e) {
+        statusEl.innerText = "خطا در ارتباط با سرور.";
+      }
+    }
+
+    function confirmRemoteGroup() {
+      if (!remoteMeta.title) return;
+      remoteConfirmed = true;
+      document.getElementById("remoteConfirmBadge").innerText = "تایید شد ✓";
+      document.getElementById("remoteStatusMsg").innerText = `گروه «${remoteMeta.title}» تایید شد. حالا «عضو شدن همه اکانت‌ها» را بزن.`;
+    }
+
+    async function joinAllAccountsRemote() {
+      const link = document.getElementById("remoteLinkInp").value.trim();
+      const statusEl = document.getElementById("remoteStatusMsg");
+      const listEl = document.getElementById("remoteResultsList");
+      const btn = document.getElementById("remoteJoinBtn");
+
+      if (!link) {
+        statusEl.innerText = "لینک گروه را وارد کنید.";
+        return;
+      }
+      if (!remoteConfirmed) {
+        statusEl.innerText = "ابتدا لینک را بررسی کن و دکمه «تایید همین گروه است» را بزن.";
+        return;
+      }
+
+      btn.disabled = true;
+      statusEl.innerText = `در حال عضو کردن هم‌زمان تمام اکانت‌ها در «${remoteMeta.title}»...`;
+      listEl.innerHTML = "";
+
+      try {
+        const out = await api(`/api/remote_join_all?link=${encodeURIComponent(link)}`);
+        if (!out.ok) {
+          statusEl.innerText = out.msg || "خطا در عضویت گروهی";
+          return;
+        }
+        statusEl.innerText = `انجام شد! ${out.ok_count} از ${out.total} اکانت در ${out.total_ms} میلی‌ثانیه عضو شدند.`;
+        const resArr = Array.isArray(out.results) ? out.results : [];
+        listEl.innerHTML = resArr.map(r => {
+          return `<div class="item" style="border-right-color:${r.ok ? "#16c765" : "#e12d39"};">
+            <div class="row" style="justify-content:space-between; margin-top:0;">
+              <b>${esc(r.name || r.key)}</b>
+              <span style="color:${r.ok ? "#ffd633" : "#ff6b6b"}; font-weight:800;">${esc(r.status)} (${r.ms}ms)</span>
+            </div>
+          </div>`;
+        }).join("");
+        await pollState();
+      } catch (e) {
+        statusEl.innerText = "خطا در ارسال دستور عضویت گروهی.";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function resetRemoteForm() {
+      document.getElementById("remoteLinkInp").value = "";
+      document.getElementById("remoteGroupCard").style.display = "none";
+      document.getElementById("remoteConfirmBadge").innerText = "";
+      document.getElementById("remoteStatusMsg").innerText = "";
+      document.getElementById("remoteResultsList").innerHTML = "";
+      remoteConfirmed = false;
+      remoteMeta = { title: "", link: "" };
     }
 
     function resetSpamForm() {
@@ -1408,7 +1524,6 @@
       const logs = Array.isArray(lastState.server_logs) ? lastState.server_logs : [];
 
       const activeJobsCnt = jobs.filter(j => j.running).length;
-      const activeReplyCnt = jobs.filter(j => j.running && j.mode === "reply").length;
 
       setLiveVal("pingVal", lastState.ping || "-");
       setLiveVal("cpuVal", lastState.cpu ?? "-");
@@ -1416,9 +1531,12 @@
       updateTelemetryBars(lastState.ping, lastState.cpu, lastState.ram);
 
       document.getElementById("authMsg").innerText = lastState.auth_msg || "";
+      document.getElementById("twoFaWrap").style.display = lastState.need_2fa ? "block" : "none";
+
+      setLiveVal("accCnt", accs.length);
+      document.getElementById("accBadgeCount").innerText = accs.length;
       setLiveVal("runCnt", activeJobsCnt);
       setLiveVal("okCnt", jobs.reduce((s, j) => s + (Number(j.ok) || 0), 0));
-      setLiveVal("replyCnt", activeReplyCnt);
 
       const accEl = document.getElementById("accList");
       if (!accs.length) {
@@ -1437,7 +1555,7 @@
                 <div>
                   <div><b style="color:var(--ink-dark);">${esc(a.name || a.phone || a.key)}</b></div>
                   <div class="small" style="margin-top:2px; font-family:'JetBrains Mono',monospace;" dir="ltr">${esc(a.phone || "")}</div>
-                  <div class="small" style="margin-top:2px; font-weight:700; color:${a.connected ? "#15803d" : "#b45309"};">• ${a.connected ? "متصل روی سرور" : "در حال اتصال"}</div>
+                  <div class="small" style="margin-top:2px; font-weight:700; color:${a.connected ? "#15803d" : "#b45309"};">• ${a.connected ? "متصل به تلگرام" : "در حال اتصال"}</div>
                 </div>
               </div>
               <div class="row" style="margin-top:0;">
@@ -1491,7 +1609,7 @@
         const rtt = Math.max(1, Math.round(performance.now() - t0));
         lastState = { ...lastState, ...data, ping: `${rtt} ms` };
         document.getElementById("connDot").className = "dot on";
-        document.getElementById("connStatus").innerHTML = '<span id="connDot" class="dot on"></span>متصل به هسته سرور khafan2';
+        document.getElementById("connStatus").innerHTML = '<span id="connDot" class="dot on"></span>متصل به سرور تلگرام';
         renderUI();
       } catch (e) {
         document.getElementById("connDot").className = "dot";
