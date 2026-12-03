@@ -4,117 +4,452 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Server on</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@500;700;800&family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #050505;
-      --card: #0c0b07;
-      --card-2: #14120a;
-      --border: #2e2509;
+      --bg-void: #070706;
+      --bg-surface: rgba(16, 15, 12, 0.88);
+      --bg-card-white: #faf8f2;
+      --bg-card-white-2: #f1ede2;
+      --bg-dark-inner: #12110d;
       --yellow: #f5b800;
-      --yellow-bright: #ffd426;
-      --yellow-dim: #241c05;
-      --text: #f7f4e8;
-      --muted: #a69b74;
-      --danger: #e53948;
-      --warn: #ff9f1c;
+      --yellow-hot: #ffd633;
+      --yellow-soft: rgba(245, 184, 0, 0.16);
+      --white: #ffffff;
+      --ink-dark: #14120c;
+      --ink-muted-dark: #5c5543;
+      --text-light: #f8f6ef;
+      --muted-light: #b5ad96;
+      --border-gold: rgba(245, 184, 0, 0.36);
+      --border-white: rgba(255, 255, 255, 0.16);
+      --danger: #e12d39;
+      --warn: #ff8c00;
     }
-    * { box-sizing: border-box; font-family: "Segoe UI", Tahoma, sans-serif; }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+    }
+
     body {
       margin: 0;
-      padding: 12px;
-      background: var(--bg);
-      color: var(--text);
+      padding: 14px 12px 28px;
+      background-color: var(--bg-void);
+      color: var(--text-light);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
       -webkit-tap-highlight-color: transparent;
     }
+
+    /* بوم پس‌زمینه متحرک مهندسی سرور */
+    #serverBgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .bg-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(245, 184, 0, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 85% 78%, rgba(255, 255, 255, 0.08) 0%, transparent 45%),
+        linear-gradient(180deg, rgba(7, 7, 6, 0.35) 0%, rgba(7, 7, 6, 0.78) 100%);
+    }
+
+    #mainPanel {
+      position: relative;
+      z-index: 2;
+      max-width: 530px;
+      margin: 0 auto;
+    }
+
+    /* کارت‌های اصلی ماژول سرور */
     .box {
-      max-width: 520px;
-      margin: 0 auto 10px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
+      position: relative;
+      margin: 0 auto 14px;
+      background: var(--bg-surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 15px 14px;
+      box-shadow:
+        0 14px 34px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
-    h3.panel-title {
-      margin: 0 0 10px;
-      font-size: 14px;
+
+    /* کارت سفید کنتراست بالا برای بخش کلیدی */
+    .box-white {
+      background: linear-gradient(165deg, var(--bg-card-white) 0%, var(--bg-card-white-2) 100%);
+      color: var(--ink-dark);
+      border: 2px solid var(--yellow);
+      box-shadow:
+        0 16px 36px rgba(0, 0, 0, 0.7),
+        0 0 0 1px rgba(255, 255, 255, 0.45) inset;
+    }
+
+    /* پیچ‌های صنعتی گوشه کارت */
+    .box::before,
+    .box::after {
+      content: "";
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--yellow);
+      opacity: 0.75;
+      top: 9px;
+    }
+    .box::before { right: 10px; }
+    .box::after { left: 10px; }
+
+    /* هدر برند و سرور */
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      color: var(--ink-dark);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--yellow);
+      box-shadow: 0 4px 14px rgba(245, 184, 0, 0.25);
+    }
+
+    .brand-title {
+      font-family: "Chakra Petch", sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+    }
+
+    .brand-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.3px;
-      color: var(--yellow);
-      border-bottom: 1px solid #261e07;
-      padding-bottom: 7px;
+      background: var(--yellow);
+      color: var(--ink-dark);
+      padding: 2px 6px;
+      border-radius: 5px;
     }
+
+    /* متریک‌های زنده پینگ، CPU و RAM */
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-white);
+      border-radius: 12px;
+      padding: 8px;
+    }
+
+    .tel-cell {
+      background: #0d0c09;
+      border: 1px solid rgba(245, 184, 0, 0.25);
+      border-radius: 9px;
+      padding: 7px 8px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tel-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: var(--muted-light);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .tel-val-wrap {
+      font-family: "Chakra Petch", "JetBrains Mono", monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--white);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .tel-val-wrap b {
+      font-family: "Chakra Petch", "JetBrains Mono", monospace;
+      color: var(--yellow-hot);
+      font-weight: 700;
+    }
+
+    .tel-bar {
+      height: 3px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 99px;
+      margin-top: 5px;
+      overflow: hidden;
+    }
+
+    .tel-bar > span {
+      display: block;
+      height: 100%;
+      width: 24%;
+      background: linear-gradient(90deg, var(--yellow), var(--white));
+      border-radius: 99px;
+      transition: width 0.35s ease;
+    }
+
+    /* تیترهای بخش‌ها */
+    h3.panel-title {
+      margin: 0 0 12px;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: -0.2px;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px dashed rgba(245, 184, 0, 0.35);
+      padding-bottom: 8px;
+    }
+
+    h3.panel-title::before {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background: var(--yellow);
+      border: 2px solid var(--white);
+      border-radius: 3px;
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    .box-white h3.panel-title {
+      color: var(--ink-dark);
+      border-bottom: 1.5px solid rgba(20, 18, 12, 0.14);
+    }
+
+    .box-white h3.panel-title::before {
+      background: var(--ink-dark);
+      border-color: var(--yellow);
+    }
+
     label {
       display: block;
       font-size: 12px;
-      color: var(--muted);
-      margin: 10px 0 5px;
+      font-weight: 700;
+      color: var(--muted-light);
+      margin: 11px 0 5px;
     }
+
+    .box-white label {
+      color: var(--ink-muted-dark);
+    }
+
     input, textarea, select {
       width: 100%;
-      background: #070603;
-      color: var(--text);
-      border: 1px solid #33290b;
-      border-radius: 9px;
-      padding: 9px 11px;
+      background: #0a0907;
+      color: var(--white);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 10px 12px;
       font-size: 13px;
       outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
+
     input:focus, textarea:focus, select:focus {
       border-color: var(--yellow);
+      box-shadow: 0 0 0 3px rgba(245, 184, 0, 0.18);
     }
+
+    .box-white input,
+    .box-white textarea,
+    .box-white select {
+      background: var(--white);
+      color: var(--ink-dark);
+      border: 1.5px solid rgba(20, 18, 12, 0.2);
+    }
+
+    .box-white input:focus,
+    .box-white textarea:focus,
+    .box-white select:focus {
+      border-color: var(--ink-dark);
+      box-shadow: 0 0 0 3px rgba(245, 184, 0, 0.35);
+    }
+
     textarea.txt-box {
-      min-height: 52px;
+      min-height: 56px;
       margin-top: 6px;
       resize: vertical;
+      line-height: 1.65;
     }
+
+    /* دکمه‌های مهندسی */
     button {
       border: 0;
-      border-radius: 8px;
-      padding: 8px 12px;
+      border-radius: 10px;
+      padding: 9px 14px;
       font-size: 12px;
-      font-weight: bold;
+      font-weight: 800;
       cursor: pointer;
-      color: #120d00;
-      background: var(--yellow);
+      color: var(--ink-dark);
+      background: linear-gradient(135deg, var(--yellow-hot) 0%, var(--yellow) 100%);
+      box-shadow: 0 4px 12px rgba(245, 184, 0, 0.25);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
     }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-dark { background: #141108; color: var(--text); border: 1px solid #33290b; }
-    .btn-yellow { background: var(--yellow); color: #120d00; }
-    .btn-warn { background: var(--warn); color: #120d00; }
-    .btn-red { background: var(--danger); color: #fff; }
-    .mini { width: auto; padding: 5px 10px; font-size: 11px; margin-top: 0; }
-    .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .stat {
-      background: var(--card-2);
-      border: 1px solid #2a2108;
+
+    button:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-dark {
+      background: var(--white);
+      color: var(--ink-dark);
+      border: 1.5px solid rgba(20, 18, 12, 0.16);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .box-white .btn-dark {
+      background: #17150f;
+      color: var(--white);
+      border: 1px solid #17150f;
+    }
+
+    .btn-yellow {
+      background: linear-gradient(135deg, var(--yellow-hot) 0%, var(--yellow) 100%);
+      color: var(--ink-dark);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-warn {
+      background: var(--warn);
+      color: #140c00;
+    }
+
+    .btn-red {
+      background: var(--danger);
+      color: var(--white);
+      box-shadow: 0 3px 10px rgba(225, 45, 57, 0.3);
+    }
+
+    .mini {
+      width: auto;
+      padding: 6px 11px;
+      font-size: 11px;
+      margin-top: 0;
       border-radius: 8px;
-      padding: 8px;
-      text-align: center;
     }
-    .stat .v { font-size: 15px; font-weight: 800; color: var(--yellow); transition: transform 0.2s ease, color 0.2s ease; }
-    .stat .k { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .live-pill {
-      display: inline-block;
+
+    .row {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 7px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    /* باکس‌های آمار سفید و زرد */
+    .stat {
+      background: var(--white);
+      color: var(--ink-dark);
+      border: 1.5px solid var(--yellow);
+      border-radius: 12px;
+      padding: 9px 6px;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .stat .v {
+      font-family: "Chakra Petch", "JetBrains Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink-dark);
       transition: transform 0.2s ease, color 0.2s ease;
     }
+
+    .stat .k {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted-dark);
+      margin-top: 2px;
+    }
+
+    .live-pill {
+      display: inline-block;
+      transition: transform 0.22s ease, color 0.22s ease;
+    }
+
     .live-tick {
       transform: scale(1.15);
-      color: var(--yellow-bright) !important;
+      color: var(--yellow) !important;
     }
+
+    /* آیتم‌های لیست اکانت و تسک */
     .item {
-      background: var(--card-2);
-      border: 1px solid #2a2108;
-      border-radius: 8px;
-      padding: 8px;
-      margin-top: 8px;
+      background: #11100c;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-right: 4px solid var(--yellow);
+      border-radius: 11px;
+      padding: 10px 11px;
+      margin-top: 9px;
       font-size: 12px;
-      line-height: 1.7;
+      line-height: 1.75;
     }
+
+    .box-white .item {
+      background: var(--white);
+      color: var(--ink-dark);
+      border: 1px solid rgba(20, 18, 12, 0.14);
+      border-right: 4px solid var(--yellow);
+    }
+
     .item.active-acc {
       border-color: var(--yellow);
-      background: var(--yellow-dim);
+      background: rgba(245, 184, 0, 0.14);
     }
+
+    .box-white .item.active-acc {
+      background: #fff9e6;
+      border-color: var(--yellow);
+    }
+
     .acc-row {
       display: flex;
       align-items: center;
@@ -122,126 +457,286 @@
       gap: 8px;
       flex-wrap: wrap;
     }
+
     .acc-info {
       display: flex;
       align-items: center;
       gap: 10px;
     }
+
     .avatar-circle {
       width: 44px;
       height: 44px;
-      border-radius: 50%;
+      border-radius: 12px;
       border: 2px solid var(--yellow);
-      background: #1b1505;
-      color: var(--yellow-bright);
+      background: var(--ink-dark);
+      color: var(--yellow-hot);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 15px;
+      font-family: "Chakra Petch", sans-serif;
+      font-weight: 700;
+      font-size: 16px;
       overflow: hidden;
       flex-shrink: 0;
     }
+
     .avatar-circle img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-    .small { font-size: 12px; color: var(--muted); margin-top: 6px; word-break: break-word; }
-    .ok-txt { color: var(--yellow-bright); font-size: 12px; margin-top: 6px; }
+
+    .small {
+      font-size: 12px;
+      color: var(--muted-light);
+      margin-top: 6px;
+      word-break: break-word;
+    }
+
+    .box-white .small {
+      color: var(--ink-muted-dark);
+    }
+
+    .ok-txt {
+      color: #b58500;
+      font-weight: 800;
+      font-size: 12px;
+      margin-top: 6px;
+    }
+
     .dot {
       display: inline-block;
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       margin-left: 6px;
       background: var(--warn);
+      box-shadow: 0 0 8px var(--warn);
     }
-    .dot.on { background: var(--yellow); }
-    .top-tab { flex: 1; background: #100d05; color: var(--muted); border: 1px solid #2c2309; }
-    .top-tab.active { background: var(--yellow); color: #120d00; border-color: var(--yellow); }
-    .chat-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; max-height: 105px; overflow-y: auto; }
-    .cbtn { background: #141108; color: var(--text); border: 1px solid #33290b; padding: 4px 8px; font-size: 11px; }
+
+    .dot.on {
+      background: #16c765;
+      box-shadow: 0 0 10px #16c765;
+    }
+
+    /* تب‌های سه گانه */
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #0b0a08;
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .top-tab {
+      background: transparent;
+      color: var(--muted-light);
+      border: 1px solid transparent;
+      box-shadow: none;
+      padding: 9px 6px;
+      font-size: 12px;
+      font-weight: 800;
+      border-radius: 9px;
+    }
+
+    .top-tab:hover {
+      color: var(--white);
+      transform: none;
+    }
+
+    .top-tab.active {
+      background: var(--white);
+      color: var(--ink-dark);
+      border-color: var(--yellow);
+      box-shadow: 0 4px 12px rgba(245, 184, 0, 0.28);
+    }
+
+    .chat-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 7px;
+      max-height: 110px;
+      overflow-y: auto;
+    }
+
+    .cbtn {
+      background: var(--white);
+      color: var(--ink-dark);
+      border: 1px solid var(--yellow);
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      box-shadow: none;
+    }
+
     .preview-box {
-      background: #080703;
-      border: 1px dashed #4a3b0d;
-      border-radius: 8px;
-      padding: 8px;
-      margin-top: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.5px dashed var(--yellow);
+      border-radius: 11px;
+      padding: 10px;
+      margin-top: 9px;
       font-size: 12px;
       display: none;
     }
+
+    /* ترمینال سرور */
+    .terminal-wrap {
+      background: #060605;
+      border: 1.5px solid rgba(245, 184, 0, 0.45);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .terminal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #14130e;
+      padding: 6px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      direction: ltr;
+    }
+
+    .term-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .term-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .term-dots span:nth-child(1) { background: var(--yellow); }
+    .term-dots span:nth-child(2) { background: var(--white); }
+    .term-dots span:nth-child(3) { background: #6b6452; }
+
+    .term-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      color: var(--muted-light);
+    }
+
     .terminal-box {
-      background: #040403;
-      border: 1px solid #3a2e0a;
-      border-radius: 9px;
-      padding: 9px;
-      font-family: Consolas, "Courier New", monospace;
+      padding: 10px;
+      font-family: "JetBrains Mono", Consolas, monospace;
       font-size: 11px;
-      line-height: 1.6;
-      color: var(--yellow-bright);
-      max-height: 210px;
+      line-height: 1.65;
+      color: var(--yellow-hot);
+      max-height: 215px;
       overflow-y: auto;
       white-space: pre-wrap;
       word-break: break-word;
       direction: ltr;
       text-align: left;
     }
+
+    .server-url-pill {
+      display: inline-block;
+      margin-top: 8px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 11px;
+      color: var(--muted-light);
+    }
+
+    .server-url-pill span {
+      font-family: "JetBrains Mono", monospace;
+      color: var(--yellow-hot);
+      font-weight: 700;
+    }
   </style>
 </head>
 <body>
 
+  <canvas id="serverBgCanvas"></canvas>
+  <div class="bg-vignette"></div>
+
   <div id="mainPanel">
 
+    <!-- هدر مانیتورینگ سرور -->
     <div class="box">
-      <div class="row" style="justify-content:space-between;">
+      <div class="hero-top">
         <div>
-          <div style="font-weight:800; font-size:15px; color:var(--yellow);">Server on</div>
-          <div id="connStatus" class="small"><span id="connDot" class="dot"></span>در حال اتصال به سرور...</div>
+          <div class="brand-badge">
+            <span class="brand-title">Server on</span>
+            <span class="brand-tag">NODE // 24-7</span>
+          </div>
+          <div id="connStatus" class="small" style="margin-top:8px;"><span id="connDot" class="dot"></span>در حال اتصال به سرور...</div>
         </div>
-        <div class="small" style="text-align:left;">
-          پینگ: <b id="pingVal" class="live-pill" style="color:var(--yellow);">-</b> |
-          CPU: <b id="cpuVal" class="live-pill" style="color:var(--yellow);">-</b>% |
-          RAM: <b id="ramVal" class="live-pill" style="color:var(--yellow);">-</b>%
+        <div class="server-url-pill">
+          میزبان: <span dir="ltr">https://khafan2.onrender.com</span>
         </div>
       </div>
-      <div class="small" style="color:var(--muted);">کنترل‌کننده سرور: <span dir="ltr" style="color:var(--yellow);">https://khafan2.onrender.com</span></div>
-      <div class="small" style="color:var(--muted);">با بستن یا حذف اپ، دستورها روی سرور به کار خود ادامه می‌دهند.</div>
-      <div class="grid-3" style="margin-top:8px;">
+
+      <div class="telemetry-strip">
+        <div class="tel-cell">
+          <span class="tel-label">PING // RTT</span>
+          <span class="tel-val-wrap"><b id="pingVal" class="live-pill">-</b></span>
+          <div class="tel-bar"><span id="pingBar" style="width:28%;"></span></div>
+        </div>
+        <div class="tel-cell">
+          <span class="tel-label">SERVER CPU</span>
+          <span class="tel-val-wrap"><b id="cpuVal" class="live-pill">-</b>%</span>
+          <div class="tel-bar"><span id="cpuBar" style="width:18%;"></span></div>
+        </div>
+        <div class="tel-cell">
+          <span class="tel-label">MEMORY RAM</span>
+          <span class="tel-val-wrap"><b id="ramVal" class="live-pill">-</b>%</span>
+          <div class="tel-bar"><span id="ramBar" style="width:32%;"></span></div>
+        </div>
+      </div>
+
+      <div class="small" style="margin-top:8px; color:var(--muted-light);">با بستن یا حذف اپلیکیشن، پردازش‌ها و صف‌ها مستقل روی هسته سرور ادامه می‌یابند.</div>
+
+      <div class="grid-3" style="margin-top:10px;">
         <div class="stat"><div id="runCnt" class="v live-pill">0</div><div class="k">فعال روی سرور</div></div>
         <div class="stat"><div id="okCnt" class="v live-pill">0</div><div class="k">ارسال موفق</div></div>
         <div class="stat"><div id="replyCnt" class="v live-pill">0</div><div class="k">ریپلای فعال</div></div>
       </div>
     </div>
 
-    <!-- اتصال اکانت سروش به سرور -->
-    <div class="box">
+    <!-- اتصال اکانت سروش به سرور (کارت سفید کنتراست بالا) -->
+    <div class="box box-white">
       <h3 class="panel-title">اتصال اکانت سروش به سرور</h3>
       <label>شماره تلفن:</label>
-      <input id="phoneInp" type="text" placeholder="+98912..." dir="ltr" />
-      <button id="sendPhoneBtn" onclick="sendPhone()">ارسال کد</button>
+      <div class="row" style="margin-top:0;">
+        <input id="phoneInp" type="text" placeholder="+98912..." dir="ltr" style="flex:1;" />
+        <button id="sendPhoneBtn" class="btn-yellow" onclick="sendPhone()">ارسال کد</button>
+      </div>
 
       <div id="codeWrap" style="display:none; margin-top:8px;">
         <label>کد تایید:</label>
-        <input id="codeInp" type="text" placeholder="کد را وارد کنید" dir="ltr" />
-        <button class="btn-yellow" onclick="verifyCode()">تایید کد</button>
+        <div class="row" style="margin-top:0;">
+          <input id="codeInp" type="text" placeholder="کد را وارد کنید" dir="ltr" style="flex:1;" />
+          <button class="btn-dark" onclick="verifyCode()">تایید کد</button>
+        </div>
       </div>
       <div id="authMsg" class="small">-</div>
 
-      <div class="small" style="margin-top:10px; color:var(--yellow);">اکانت‌های ثبت‌شده روی سرور:</div>
+      <div class="small" style="margin-top:11px; font-weight:800; color:var(--ink-dark);">اکانت‌های ثبت‌شده روی سرور:</div>
       <div id="accList"><div class="small">اکانتی ثبت نشده است.</div></div>
     </div>
 
     <!-- سه تب کنار هم: ارسال پیام / فوروارد / ریپلای -->
     <div class="box">
-      <div class="row" style="margin-top:0;">
+      <div class="tabs-bar">
         <button type="button" id="tabSpam" class="top-tab active" onclick="setMode('spam')">ارسال پیام</button>
         <button type="button" id="tabForward" class="top-tab" onclick="setMode('forward')">فوروارد</button>
         <button type="button" id="tabReply" class="top-tab" onclick="setMode('reply')">ریپلای</button>
       </div>
 
-      <div class="row">
+      <div class="row" style="margin-top:10px;">
         <button type="button" class="mini btn-dark" onclick="fetchChats('group')">دریافت گروه</button>
         <button type="button" class="mini btn-dark" onclick="fetchChats('private')">دریافت شخصی</button>
       </div>
@@ -271,7 +766,7 @@
           </div>
         </div>
 
-        <div class="row" style="margin-top:10px;">
+        <div class="row" style="margin-top:12px;">
           <button type="button" class="btn-yellow" style="flex:1;" onclick="addSpamJob()">شروع ارسال پیام</button>
           <button type="button" class="btn-dark" onclick="resetSpamForm()">فرم جدید</button>
         </div>
@@ -296,7 +791,7 @@
           <textarea id="fwdMsgText" class="txt-box"></textarea>
           <div class="row">
             <button type="button" class="mini btn-yellow" onclick="confirmFwdMsg()">تایید محتوای پیام</button>
-            <span id="fwdConfirmStatus" class="ok-txt" style="margin-top:0;"></span>
+            <span id="fwdConfirmStatus" class="ok-txt" style="margin-top:0; color:var(--yellow-hot);"></span>
           </div>
         </div>
 
@@ -311,7 +806,7 @@
           </div>
         </div>
 
-        <div class="row" style="margin-top:10px;">
+        <div class="row" style="margin-top:12px;">
           <button type="button" class="btn-yellow" style="flex:1;" onclick="addForwardJob()">شروع فوروارد</button>
           <button type="button" class="btn-dark" onclick="resetForwardForm()">فرم جدید</button>
         </div>
@@ -333,7 +828,7 @@
           <textarea id="replySourceText" class="txt-box" placeholder="محتوای پیام..."></textarea>
           <div class="row">
             <button type="button" class="mini btn-yellow" onclick="confirmReplySource()">تایید محتوای پیام</button>
-            <span id="replySourceStatus" class="ok-txt" style="margin-top:0;"></span>
+            <span id="replySourceStatus" class="ok-txt" style="margin-top:0; color:var(--yellow-hot);"></span>
           </div>
         </div>
 
@@ -356,7 +851,7 @@
           </div>
         </div>
 
-        <div class="row" style="margin-top:10px;">
+        <div class="row" style="margin-top:12px;">
           <button type="button" class="btn-yellow" style="flex:1;" onclick="addReplyJob()">شروع ریپلای</button>
           <button type="button" class="btn-dark" onclick="resetReplyForm()">فرم جدید</button>
         </div>
@@ -376,12 +871,180 @@
         <h3 class="panel-title" style="border-bottom:0; margin-bottom:0; padding-bottom:0;">ترمینال زنده سرور</h3>
         <button type="button" class="mini btn-dark" onclick="clearServerLogs()">پاک کردن ترمینال</button>
       </div>
-      <div id="serverTerminal" class="terminal-box" style="margin-top:8px;">[boot] waiting for server logs...</div>
+      <div class="terminal-wrap">
+        <div class="terminal-head">
+          <div class="term-dots"><span></span><span></span><span></span></div>
+          <div class="term-tag">stdout // server-on.log</div>
+        </div>
+        <div id="serverTerminal" class="terminal-box">[boot] waiting for server logs...</div>
+      </div>
     </div>
 
   </div>
 
   <script>
+    /* انیمیشن هندسی و هسته سرور در پس‌زمینه */
+    (function initServerGeometryBg() {
+      const canvas = document.getElementById("serverBgCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let w = 0, h = 0, dpr = 1;
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      const cubes = [
+        { rx: 0.16, ry: 0.22, size: 34, speed: 0.008, phase: 0.4, color: "#f5b800" },
+        { rx: 0.84, ry: 0.18, size: 28, speed: -0.011, phase: 1.9, color: "#ffffff" },
+        { rx: 0.82, ry: 0.72, size: 40, speed: 0.007, phase: 3.1, color: "#f5b800" },
+        { rx: 0.14, ry: 0.78, size: 26, speed: -0.009, phase: 4.5, color: "#ffffff" }
+      ];
+
+      function drawPolygon(cx, cy, r, sides, angle, stroke, lineWidth, fill) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(angle);
+        ctx.beginPath();
+        for (let i = 0; i < sides; i++) {
+          const a = (i * Math.PI * 2) / sides;
+          const px = Math.cos(a) * r;
+          const py = Math.sin(a) * r;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        if (fill) {
+          ctx.fillStyle = fill;
+          ctx.fill();
+        }
+        if (stroke) {
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = lineWidth || 1;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawWireCube(cx, cy, s, rot, color) {
+        const pts3d = [
+          [-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1],
+          [-1, -1, 1],  [1, -1, 1],  [1, 1, 1],  [-1, 1, 1]
+        ];
+        const edges = [
+          [0,1],[1,2],[2,3],[3,0],
+          [4,5],[5,6],[6,7],[7,4],
+          [0,4],[1,5],[2,6],[3,7]
+        ];
+        const cosY = Math.cos(rot), sinY = Math.sin(rot);
+        const cosX = Math.cos(rot * 0.65), sinX = Math.sin(rot * 0.65);
+
+        const proj = pts3d.map(([x, y, z]) => {
+          const x1 = x * cosY - z * sinY;
+          const z1 = z * cosY + x * sinY;
+          const y2 = y * cosX - z1 * sinX;
+          const z2 = z1 * cosX + y * sinX;
+          const scale = s / (2.6 - z2 * 0.45);
+          return [cx + x1 * scale, cy + y2 * scale];
+        });
+
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.globalAlpha = 0.28;
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        edges.forEach(([a, b]) => {
+          ctx.moveTo(proj[a][0], proj[a][1]);
+          ctx.lineTo(proj[b][0], proj[b][1]);
+        });
+        ctx.stroke();
+
+        ctx.fillStyle = color;
+        ctx.globalAlpha = 0.55;
+        proj.forEach(([px, py]) => {
+          ctx.beginPath();
+          ctx.arc(px, py, 2, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.restore();
+      }
+
+      let t = 0;
+      function frame() {
+        t += 1;
+        ctx.clearRect(0, 0, w, h);
+
+        // شبکه مختصات مهندسی کم‌رنگ
+        ctx.save();
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.035)";
+        ctx.lineWidth = 1;
+        const step = 44;
+        for (let x = (t * 0.15) % step; x < w; x += step) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, h);
+          ctx.stroke();
+        }
+        for (let y = (t * 0.1) % step; y < h; y += step) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // هسته چرخان سرور در مرکز صفحه
+        const cx = w * 0.5;
+        const cy = h * 0.34;
+        const baseR = Math.min(w, h) * 0.36;
+
+        drawPolygon(cx, cy, baseR, 6, t * 0.0025, "rgba(245, 184, 0, 0.18)", 1.3, null);
+        drawPolygon(cx, cy, baseR * 0.78, 8, -t * 0.0038, "rgba(255, 255, 255, 0.14)", 1.1, null);
+        drawPolygon(cx, cy, baseR * 0.54, 6, t * 0.0052, "rgba(245, 184, 0, 0.22)", 1.5, "rgba(245, 184, 0, 0.025)");
+
+        // حلقه خط‌چین چرخان
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(-t * 0.004);
+        ctx.setLineDash([8, 12]);
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.18)";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(0, 0, baseR * 0.9, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        // گره‌های مداری سرور روی حلقه بیرونی
+        for (let i = 0; i < 6; i++) {
+          const ang = t * 0.0025 + (i * Math.PI * 2) / 6;
+          const nx = cx + Math.cos(ang) * baseR;
+          const ny = cy + Math.sin(ang) * baseR;
+          ctx.save();
+          ctx.fillStyle = i % 2 === 0 ? "rgba(245, 184, 0, 0.65)" : "rgba(255, 255, 255, 0.6)";
+          ctx.beginPath();
+          ctx.arc(nx, ny, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // مکعب‌های سه‌بعدی چرخان در گوشه‌ها
+        cubes.forEach(cb => {
+          const bob = Math.sin(t * 0.02 + cb.phase) * 8;
+          drawWireCube(w * cb.rx, h * cb.ry + bob, cb.size, t * cb.speed + cb.phase, cb.color);
+        });
+
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+
     const SERVER_URL = "https://khafan2.onrender.com";
     const API_BASE = SERVER_URL;
 
@@ -410,6 +1073,20 @@
         el.classList.add("live-tick");
         setTimeout(() => el.classList.remove("live-tick"), 240);
       }
+    }
+
+    function updateTelemetryBars(pingStr, cpuStr, ramStr) {
+      const pingNum = parseFloat(String(pingStr).replace(/[^\d.]/g, "")) || 25;
+      const cpuNum = parseFloat(String(cpuStr).replace(/[^\d.]/g, "")) || 10;
+      const ramNum = parseFloat(String(ramStr).replace(/[^\d.]/g, "")) || 20;
+
+      const pBar = document.getElementById("pingBar");
+      const cBar = document.getElementById("cpuBar");
+      const rBar = document.getElementById("ramBar");
+
+      if (pBar) pBar.style.width = Math.min(100, Math.max(8, Math.round((pingNum / 400) * 100))) + "%";
+      if (cBar) cBar.style.width = Math.min(100, Math.max(6, Math.round(cpuNum))) + "%";
+      if (rBar) rBar.style.width = Math.min(100, Math.max(8, Math.round(ramNum))) + "%";
     }
 
     function initialLetter(name, phone) {
@@ -736,6 +1413,8 @@
       setLiveVal("pingVal", lastState.ping || "-");
       setLiveVal("cpuVal", lastState.cpu ?? "-");
       setLiveVal("ramVal", lastState.ram ?? "-");
+      updateTelemetryBars(lastState.ping, lastState.cpu, lastState.ram);
+
       document.getElementById("authMsg").innerText = lastState.auth_msg || "";
       setLiveVal("runCnt", activeJobsCnt);
       setLiveVal("okCnt", jobs.reduce((s, j) => s + (Number(j.ok) || 0), 0));
@@ -756,13 +1435,13 @@
               <div class="acc-info">
                 ${avatarHtml}
                 <div>
-                  <div><b style="color:${isAct ? "var(--yellow-bright)" : "var(--text)"};">${esc(a.name || a.phone || a.key)}</b></div>
-                  <div class="small" style="margin-top:2px;" dir="ltr">${esc(a.phone || "")}</div>
-                  <div class="small" style="margin-top:2px; color:${a.connected ? "var(--yellow)" : "var(--warn)"};">• ${a.connected ? "متصل روی سرور" : "در حال اتصال"}</div>
+                  <div><b style="color:var(--ink-dark);">${esc(a.name || a.phone || a.key)}</b></div>
+                  <div class="small" style="margin-top:2px; font-family:'JetBrains Mono',monospace;" dir="ltr">${esc(a.phone || "")}</div>
+                  <div class="small" style="margin-top:2px; font-weight:700; color:${a.connected ? "#15803d" : "#b45309"};">• ${a.connected ? "متصل روی سرور" : "در حال اتصال"}</div>
                 </div>
               </div>
               <div class="row" style="margin-top:0;">
-                ${!isAct ? `<button type="button" class="mini btn-yellow" onclick="switchAcc('${esc(a.key)}')">انتخاب اکانت</button>` : `<span class="ok-txt" style="margin-top:0;">فعال</span>`}
+                ${!isAct ? `<button type="button" class="mini btn-yellow" onclick="switchAcc('${esc(a.key)}')">انتخاب اکانت</button>` : `<span class="ok-txt" style="margin-top:0;">فعال ✓</span>`}
                 <button type="button" class="mini btn-red" onclick="delAcc(${idx})">حذف</button>
               </div>
             </div>
@@ -780,17 +1459,17 @@
           const secVal = Number(j.delay_sec || (Number(j.speed_ms || 2000) / 1000));
           const maxC = Number(j.max_count || 0);
           const remC = maxC > 0 ? Math.max(0, maxC - Number(j.ok || 0)) : null;
-          const countTag = maxC > 0 ? ` | باقی‌مانده: <b style="color:var(--yellow);">${remC}</b> از ${maxC}` : " | نامحدود";
+          const countTag = maxC > 0 ? ` | باقی‌مانده: <b style="color:var(--yellow-hot);">${remC}</b> از ${maxC}` : " | نامحدود";
           return `<div class="item">
             <div class="row" style="justify-content:space-between;">
-              <div><b>#${esc(j.id)} [${modeLabel}]</b> — اکانت: <b style="color:var(--yellow);">${esc(j.acc_label || j.acc_key)}</b></div>
-              <div class="row">
+              <div><b style="font-family:'Chakra Petch',sans-serif; color:var(--white);">#${esc(j.id)}</b> <b>[${modeLabel}]</b> — اکانت: <b style="color:var(--yellow-hot);">${esc(j.acc_label || j.acc_key)}</b></div>
+              <div class="row" style="margin-top:0;">
                 <button type="button" class="mini ${j.running ? "btn-warn" : "btn-yellow"}" onclick="ctrlJob('${esc(j.id)}','toggle')">${j.running ? "توقف" : "ادامه"}</button>
                 <button type="button" class="mini btn-red" onclick="ctrlJob('${esc(j.id)}','delete')">حذف</button>
               </div>
             </div>
             <div>مقصد: ${esc((j.targets || []).join(", "))}${esc(msgTag)} | هر <b>${secVal}</b> ثانیه${countTag}</div>
-            <div>ارسال‌شده: ${j.ok || 0} | خطا: ${j.fail || 0}</div>
+            <div>ارسال‌شده: <b style="color:var(--white);">${j.ok || 0}</b> | خطا: ${j.fail || 0}</div>
             <div class="small">${esc(j.last_error ? `تلاش مجدد: ${j.last_error}` : (j.heal_state || "فعال روی سرور"))}</div>
           </div>`;
         }).join("");
@@ -812,7 +1491,7 @@
         const rtt = Math.max(1, Math.round(performance.now() - t0));
         lastState = { ...lastState, ...data, ping: `${rtt} ms` };
         document.getElementById("connDot").className = "dot on";
-        document.getElementById("connStatus").innerHTML = '<span id="connDot" class="dot on"></span>متصل به سرور khafan2';
+        document.getElementById("connStatus").innerHTML = '<span id="connDot" class="dot on"></span>متصل به هسته سرور khafan2';
         renderUI();
       } catch (e) {
         document.getElementById("connDot").className = "dot";
