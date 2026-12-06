@@ -61,7 +61,14 @@
         </div>
         <div class="small">پینگ: <b id="pingVal" style="color:var(--yellow);">-</b></div>
       </div>
-      <div class="small">سرور: <span dir="ltr" style="color:var(--yellow);">https://khafan2.onrender.com</span></div>
+      <div class="small">سرور فعال: <span id="activeServerUrl" dir="ltr" style="color:var(--yellow);">https://khafan2.onrender.com</span></div>
+      <label>تغییر سرور:</label>
+      <div class="row" style="margin-top:4px;">
+        <input id="serverUrlInp" type="text" placeholder="https://..." dir="ltr" style="flex:1;" />
+        <button type="button" class="mini btn-yellow" onclick="saveServerUrl()">ذخیره سرور</button>
+        <button type="button" class="mini btn-dark" onclick="resetDefaultServerUrl()">پیش‌فرض</button>
+      </div>
+      <div id="serverSaveMsg" class="ok-txt" style="display:none;"></div>
       <div class="grid-3" style="margin-top:8px;">
         <div class="stat"><div id="runCnt" class="v">0</div><div class="k">فعال روی سرور</div></div>
         <div class="stat"><div id="okCnt" class="v">0</div><div class="k">ارسال موفق</div></div>
@@ -191,7 +198,26 @@
   </div>
 
   <script>
-    const API_BASE = "https://khafan2.onrender.com";
+    const DEFAULT_SERVER_URL = "https://khafan2.onrender.com";
+    const SERVER_STORAGE_KEY = "soroush_custom_server_url_v1";
+
+    function normalizeServerUrl(raw) {
+      let s = String(raw || "").trim();
+      if (!s) return DEFAULT_SERVER_URL;
+      if (!/^https?:\/\//i.test(s)) s = "https://" + s;
+      return s.replace(/\/+$/, "");
+    }
+
+    function getServerUrl() {
+      try {
+        const saved = localStorage.getItem(SERVER_STORAGE_KEY);
+        return saved ? normalizeServerUrl(saved) : DEFAULT_SERVER_URL;
+      } catch (e) {
+        return DEFAULT_SERVER_URL;
+      }
+    }
+
+    let API_BASE = getServerUrl();
     let mode = "spam";
     let isPolling = false;
     let lastState = { accounts: [], active_acc_key: "", jobs: [], server_logs: [] };
@@ -199,6 +225,50 @@
     let fwdMeta = { chat_id: "", channel_name: "", msg_id: 0, text: "", link: "" };
     let replyConfirmed = false;
     let replyMeta = { chat_id: "", channel_name: "", msg_id: 0, text: "", link: "" };
+
+    function syncServerHeader() {
+      document.getElementById("activeServerUrl").innerText = API_BASE;
+      document.getElementById("serverUrlInp").value = API_BASE;
+    }
+
+    function showServerNotice(txt) {
+      const el = document.getElementById("serverSaveMsg");
+      el.innerText = txt;
+      el.style.display = "block";
+    }
+
+    async function saveServerUrl() {
+      const raw = document.getElementById("serverUrlInp").value.trim();
+      if (!raw) return;
+      const nextUrl = normalizeServerUrl(raw);
+      try {
+        localStorage.setItem(SERVER_STORAGE_KEY, nextUrl);
+      } catch (e) {}
+      API_BASE = nextUrl;
+      lastState = { accounts: [], active_acc_key: "", jobs: [], server_logs: [] };
+      document.getElementById("pingVal").innerText = "-";
+      document.getElementById("connDot").className = "dot";
+      document.getElementById("connStatus").innerHTML = '<span id="connDot" class="dot"></span>در حال اتصال به سرور جدید...';
+      syncServerHeader();
+      showServerNotice("سرور ذخیره شد: " + API_BASE);
+      renderUI();
+      await pollState();
+    }
+
+    async function resetDefaultServerUrl() {
+      try {
+        localStorage.removeItem(SERVER_STORAGE_KEY);
+      } catch (e) {}
+      API_BASE = DEFAULT_SERVER_URL;
+      lastState = { accounts: [], active_acc_key: "", jobs: [], server_logs: [] };
+      document.getElementById("pingVal").innerText = "-";
+      document.getElementById("connDot").className = "dot";
+      document.getElementById("connStatus").innerHTML = '<span id="connDot" class="dot"></span>در حال اتصال به سرور پیش‌فرض...';
+      syncServerHeader();
+      showServerNotice("به سرور پیش‌فرض برگشت: " + API_BASE);
+      renderUI();
+      await pollState();
+    }
 
     function esc(s) {
       return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -478,6 +548,8 @@
       if (logs.length) {
         termEl.textContent = logs.join("\n");
         termEl.scrollTop = termEl.scrollHeight;
+      } else {
+        termEl.textContent = "[boot] waiting for server logs...";
       }
     }
 
@@ -500,6 +572,7 @@
       }
     }
 
+    syncServerHeader();
     pollState();
     setInterval(pollState, 1500);
   </script>
