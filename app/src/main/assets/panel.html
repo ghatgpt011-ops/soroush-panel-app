@@ -3,610 +3,100 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Soroush Blue</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@500;700;800&family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <title>Fonex server</title>
   <style>
     :root {
-      --bg-void: #050b16;
-      --bg-surface: rgba(9, 21, 43, 0.9);
-      --bg-card-blue: #eaf3ff;
-      --bg-card-blue-2: #d8e9ff;
-      --blue: #1d8cf8;
-      --blue-bright: #56b2ff;
-      --blue-deep: #0b3b75;
+      --bg: #071326;
+      --card: #0d2140;
+      --card-light: #e8f2ff;
+      --border: #1e4980;
+      --blue: #2589f5;
+      --blue-bright: #60aeff;
+      --navy: #081830;
       --white: #ffffff;
-      --ink-dark: #07172c;
-      --ink-muted-dark: #385880;
-      --text-light: #f2f7ff;
-      --muted-light: #9bb8de;
-      --border-blue: rgba(56, 178, 255, 0.38);
-      --border-soft: rgba(255, 255, 255, 0.14);
-      --danger: #e12d39;
-      --warn: #f59e0b;
-    }
-
-    * {
-      box-sizing: border-box;
-      font-family: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
-    }
-
-    body {
-      margin: 0;
-      padding: 14px 12px 28px;
-      background-color: var(--bg-void);
-      color: var(--text-light);
-      min-height: 100vh;
-      overflow-x: hidden;
-      position: relative;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .bg-glow {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 15% 12%, rgba(29, 140, 248, 0.22) 0%, transparent 45%),
-        radial-gradient(circle at 86% 78%, rgba(86, 178, 255, 0.14) 0%, transparent 48%),
-        linear-gradient(180deg, rgba(5, 11, 22, 0.55) 0%, rgba(4, 9, 18, 0.92) 100%);
-    }
-
-    #mainPanel {
-      position: relative;
-      z-index: 1;
-      max-width: 540px;
-      margin: 0 auto;
-    }
-
-    .box {
-      position: relative;
-      margin: 0 auto 14px;
-      background: var(--bg-surface);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border-blue);
-      border-radius: 16px;
-      padding: 15px 14px;
-      box-shadow:
-        0 14px 34px rgba(0, 8, 24, 0.72),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-
-    .box-light-blue {
-      background: linear-gradient(165deg, var(--bg-card-blue) 0%, var(--bg-card-blue-2) 100%);
-      color: var(--ink-dark);
-      border: 2px solid var(--blue);
-      box-shadow:
-        0 16px 36px rgba(0, 10, 28, 0.72),
-        0 0 0 1px rgba(255, 255, 255, 0.45) inset;
-    }
-
-    .hero-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .brand-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--white);
-      color: var(--ink-dark);
-      padding: 5px 12px;
-      border-radius: 999px;
-      border: 1.5px solid var(--blue);
-      box-shadow: 0 4px 14px rgba(29, 140, 248, 0.28);
-    }
-
-    .brand-title {
-      font-family: "Chakra Petch", sans-serif;
-      font-weight: 700;
-      font-size: 17px;
-      letter-spacing: 0.5px;
-      color: var(--ink-dark);
-    }
-
-    .brand-tag {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 10px;
-      font-weight: 800;
-      background: var(--blue);
-      color: var(--white);
-      padding: 2px 6px;
-      border-radius: 5px;
-    }
-
-    .server-url-pill {
-      display: inline-block;
-      background: rgba(29, 140, 248, 0.14);
-      border: 1px solid rgba(86, 178, 255, 0.35);
-      border-radius: 8px;
-      padding: 5px 9px;
-      font-size: 11px;
-      color: var(--muted-light);
-    }
-
-    .server-url-pill span {
-      font-family: "JetBrains Mono", monospace;
-      color: var(--blue-bright);
-      font-weight: 700;
-    }
-
-    .telemetry-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      margin-top: 12px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 8px;
-    }
-
-    .tel-cell {
-      background: #071327;
-      border: 1px solid rgba(86, 178, 255, 0.25);
-      border-radius: 9px;
-      padding: 7px 8px;
-      text-align: center;
-    }
-
-    .tel-label {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--muted-light);
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .tel-val-wrap {
-      font-family: "Chakra Petch", "JetBrains Mono", monospace;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--white);
-      direction: ltr;
-      display: inline-block;
-    }
-
-    .tel-val-wrap b {
-      font-family: "Chakra Petch", "JetBrains Mono", monospace;
-      color: var(--blue-bright);
-    }
-
-    .tel-bar {
-      height: 3px;
-      width: 100%;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 99px;
-      margin-top: 5px;
-      overflow: hidden;
-    }
-
-    .tel-bar > span {
-      display: block;
-      height: 100%;
-      width: 24%;
-      background: linear-gradient(90deg, var(--blue), var(--blue-bright));
-      border-radius: 99px;
-      transition: width 0.35s ease;
-    }
-
-    h3.panel-title {
-      margin: 0 0 12px;
-      font-size: 15px;
-      font-weight: 900;
-      color: var(--white);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      border-bottom: 1px dashed rgba(86, 178, 255, 0.35);
-      padding-bottom: 8px;
-    }
-
-    h3.panel-title::before {
-      content: "";
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      background: var(--blue-bright);
-      border: 2px solid var(--white);
-      border-radius: 3px;
-      transform: rotate(45deg);
-      flex-shrink: 0;
-    }
-
-    .box-light-blue h3.panel-title {
-      color: var(--ink-dark);
-      border-bottom: 1.5px solid rgba(7, 23, 44, 0.14);
-    }
-
-    .box-light-blue h3.panel-title::before {
-      background: var(--blue);
-      border-color: var(--ink-dark);
-    }
-
-    label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted-light);
-      margin: 11px 0 5px;
-    }
-
-    .box-light-blue label {
-      color: var(--ink-muted-dark);
-    }
-
-    input, textarea {
-      width: 100%;
-      background: #061021;
-      color: var(--white);
-      border: 1.5px solid rgba(86, 178, 255, 0.25);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 13px;
-      outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    input:focus, textarea:focus {
-      border-color: var(--blue-bright);
-      box-shadow: 0 0 0 3px rgba(29, 140, 248, 0.2);
-    }
-
-    .box-light-blue input,
-    .box-light-blue textarea {
-      background: var(--white);
-      color: var(--ink-dark);
-      border: 1.5px solid rgba(7, 23, 44, 0.2);
-    }
-
-    textarea.txt-box {
-      min-height: 56px;
-      margin-top: 6px;
-      resize: vertical;
-      line-height: 1.65;
-    }
-
-    button {
-      border: 0;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      color: var(--white);
-      background: linear-gradient(135deg, var(--blue-bright) 0%, var(--blue) 100%);
-      box-shadow: 0 4px 12px rgba(29, 140, 248, 0.3);
-      transition: transform 0.14s ease, filter 0.14s ease;
-    }
-
-    button:hover {
-      filter: brightness(1.05);
-      transform: translateY(-1px);
-    }
-
-    .btn-dark {
-      background: #0c2244;
-      color: var(--white);
-      border: 1px solid rgba(86, 178, 255, 0.3);
-      box-shadow: 0 3px 10px rgba(0, 8, 24, 0.3);
-    }
-
-    .box-light-blue .btn-dark {
-      background: var(--blue-deep);
-      color: var(--white);
-      border: 1px solid var(--blue-deep);
-    }
-
-    .btn-blue {
-      background: linear-gradient(135deg, var(--blue-bright) 0%, var(--blue) 100%);
-      color: var(--white);
-    }
-
-    .btn-warn {
-      background: var(--warn);
-      color: #140c00;
-    }
-
-    .btn-red {
-      background: var(--danger);
-      color: var(--white);
-    }
-
-    .mini {
-      width: auto;
-      padding: 6px 11px;
-      font-size: 11px;
-      margin-top: 0;
-      border-radius: 8px;
-    }
-
-    .row {
-      display: flex;
-      gap: 7px;
-      align-items: center;
-      flex-wrap: wrap;
-      margin-top: 7px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .stat {
-      background: var(--white);
-      color: var(--ink-dark);
-      border: 1.5px solid var(--blue);
-      border-radius: 12px;
-      padding: 9px 6px;
-      text-align: center;
-      box-shadow: 0 6px 16px rgba(0, 10, 28, 0.35);
-    }
-
-    .stat .v {
-      font-family: "Chakra Petch", "JetBrains Mono", monospace;
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--blue-deep);
-    }
-
-    .stat .k {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ink-muted-dark);
-      margin-top: 2px;
-    }
-
-    .item {
-      background: #08162e;
-      border: 1px solid rgba(86, 178, 255, 0.2);
-      border-right: 4px solid var(--blue-bright);
-      border-radius: 11px;
-      padding: 10px 11px;
-      margin-top: 9px;
-      font-size: 12px;
-      line-height: 1.75;
-    }
-
-    .box-light-blue .item {
-      background: var(--white);
-      color: var(--ink-dark);
-      border: 1px solid rgba(7, 23, 44, 0.14);
-      border-right: 4px solid var(--blue);
-    }
-
-    .item.active-acc {
-      border-color: var(--blue-bright);
-      background: rgba(29, 140, 248, 0.16);
-    }
-
-    .box-light-blue .item.active-acc {
-      background: #dceeff;
-      border-color: var(--blue);
-    }
-
-    .small {
-      font-size: 12px;
-      color: var(--muted-light);
-      margin-top: 6px;
-      word-break: break-word;
-    }
-
-    .box-light-blue .small {
-      color: var(--ink-muted-dark);
-    }
-
-    .ok-txt {
-      color: #0b69c7;
-      font-weight: 800;
-      font-size: 12px;
-      margin-top: 6px;
-    }
-
-    .dot {
-      display: inline-block;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      margin-left: 6px;
-      background: var(--warn);
-      box-shadow: 0 0 8px var(--warn);
-    }
-
-    .dot.on {
-      background: #38bdf8;
-      box-shadow: 0 0 10px #38bdf8;
-    }
-
-    .tabs-bar {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-      background: #061021;
-      padding: 5px;
-      border-radius: 12px;
-      border: 1px solid rgba(86, 178, 255, 0.22);
-    }
-
-    .top-tab {
-      background: transparent;
-      color: var(--muted-light);
-      border: 1px solid transparent;
-      box-shadow: none;
-      padding: 9px 6px;
-      font-size: 12px;
-      font-weight: 800;
-      border-radius: 9px;
-    }
-
-    .top-tab.active {
-      background: var(--white);
-      color: var(--ink-dark);
-      border-color: var(--blue);
-      box-shadow: 0 4px 12px rgba(29, 140, 248, 0.28);
-    }
-
-    .chat-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 7px;
-      max-height: 110px;
-      overflow-y: auto;
-    }
-
-    .cbtn {
-      background: var(--white);
-      color: var(--ink-dark);
-      border: 1px solid var(--blue);
-      padding: 4px 9px;
-      font-size: 11px;
-      font-weight: 700;
-      box-shadow: none;
-    }
-
-    .preview-box {
-      background: rgba(29, 140, 248, 0.08);
-      border: 1.5px dashed var(--blue-bright);
-      border-radius: 11px;
-      padding: 10px;
-      margin-top: 9px;
-      font-size: 12px;
-      display: none;
-    }
-
-    .terminal-wrap {
-      background: #040b17;
-      border: 1.5px solid rgba(86, 178, 255, 0.42);
-      border-radius: 12px;
-      overflow: hidden;
-      margin-top: 8px;
-    }
-
-    .terminal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #0b1c38;
-      padding: 6px 10px;
-      border-bottom: 1px solid rgba(86, 178, 255, 0.16);
-      direction: ltr;
-    }
-
-    .term-dots {
-      display: flex;
-      gap: 5px;
-    }
-
-    .term-dots span {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    .term-dots span:nth-child(1) { background: var(--blue-bright); }
-    .term-dots span:nth-child(2) { background: var(--white); }
-    .term-dots span:nth-child(3) { background: #3b6ea5; }
-
-    .term-tag {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 10px;
-      color: var(--muted-light);
-    }
-
-    .terminal-box {
-      padding: 10px;
-      font-family: "JetBrains Mono", Consolas, monospace;
-      font-size: 11px;
-      line-height: 1.65;
-      color: var(--blue-bright);
-      max-height: 220px;
-      overflow-y: auto;
-      white-space: pre-wrap;
-      word-break: break-word;
-      direction: ltr;
-      text-align: left;
-    }
+      --text: #f3f8ff;
+      --muted: #9ec0e8;
+      --ink: #0a1d37;
+      --ink-muted: #3b5f8a;
+      --danger: #dc2626;
+      --warn: #d97706;
+    }
+    * { box-sizing: border-box; font-family: Tahoma, "Segoe UI", sans-serif; }
+    body { margin: 0; padding: 10px; background: var(--bg); color: var(--text); }
+    .box { max-width: 520px; margin: 0 auto 10px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 11px; }
+    .box-light { background: var(--card-light); color: var(--ink); border: 1.5px solid var(--blue); }
+    h3.panel-title { margin: 0 0 8px; font-size: 13px; font-weight: bold; color: var(--blue-bright); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    .box-light h3.panel-title { color: var(--ink); border-bottom-color: #b8d6fc; }
+    label { display: block; font-size: 11px; color: var(--muted); margin: 8px 0 4px; }
+    .box-light label { color: var(--ink-muted); }
+    input, textarea { width: 100%; background: var(--navy); color: var(--white); border: 1px solid var(--border); border-radius: 7px; padding: 8px 10px; font-size: 12px; outline: none; }
+    .box-light input, .box-light textarea { background: var(--white); color: var(--ink); border-color: #9bc4f7; }
+    textarea.txt-box { min-height: 48px; margin-top: 5px; resize: vertical; }
+    button { border: 0; border-radius: 7px; padding: 7px 11px; font-size: 12px; font-weight: bold; cursor: pointer; color: var(--white); background: var(--blue); }
+    .btn-navy { background: var(--navy); color: var(--text); border: 1px solid var(--border); }
+    .box-light .btn-navy { background: #143666; color: var(--white); }
+    .btn-warn { background: var(--warn); color: #111; }
+    .btn-red { background: var(--danger); color: var(--white); }
+    .mini { width: auto; padding: 5px 9px; font-size: 11px; margin-top: 0; }
+    .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .stat { background: var(--white); color: var(--ink); border: 1px solid #9bc4f7; border-radius: 8px; padding: 7px 4px; text-align: center; }
+    .stat .v { font-size: 16px; font-weight: bold; color: #0c4da2; }
+    .stat .k { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+    .item { background: var(--navy); border: 1px solid var(--border); border-right: 3px solid var(--blue-bright); border-radius: 8px; padding: 8px; margin-top: 7px; font-size: 12px; line-height: 1.65; }
+    .box-light .item { background: var(--white); color: var(--ink); border-color: #bfd9fa; border-right-color: var(--blue); }
+    .item.active-acc { border-color: var(--blue-bright); background: #13315e; }
+    .box-light .item.active-acc { background: #d6e9ff; }
+    .small { font-size: 11px; color: var(--muted); margin-top: 5px; word-break: break-word; }
+    .box-light .small { color: var(--ink-muted); }
+    .ok-txt { color: #0c5db8; font-weight: bold; font-size: 11px; margin-top: 5px; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-left: 5px; background: var(--warn); }
+    .dot.on { background: #38bdf8; }
+    .tabs-bar { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; background: var(--navy); padding: 4px; border-radius: 8px; border: 1px solid var(--border); }
+    .top-tab { background: transparent; color: var(--muted); padding: 7px; font-size: 12px; }
+    .top-tab.active { background: var(--white); color: var(--ink); }
+    .chat-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; max-height: 95px; overflow-y: auto; }
+    .cbtn { background: var(--white); color: var(--ink); border: 1px solid var(--blue); padding: 4px 8px; font-size: 11px; }
+    .preview-box { background: var(--navy); border: 1px dashed var(--blue-bright); border-radius: 8px; padding: 8px; margin-top: 8px; font-size: 12px; display: none; }
+    .terminal-box { background: #040d1b; border: 1px solid var(--border); border-radius: 8px; padding: 8px; font-family: monospace; font-size: 11px; line-height: 1.55; color: var(--blue-bright); max-height: 190px; overflow-y: auto; white-space: pre-wrap; word-break: break-word; direction: ltr; text-align: left; margin-top: 6px; }
   </style>
 </head>
 <body>
-  <div class="bg-glow"></div>
-
   <div id="mainPanel">
     <div class="box">
-      <div class="hero-top">
+      <div class="row" style="justify-content:space-between; margin-top:0;">
         <div>
-          <div class="brand-badge">
-            <span class="brand-title">Soroush Blue</span>
-            <span class="brand-tag">SPLUS // 24-7</span>
-          </div>
-          <div id="connStatus" class="small" style="margin-top:8px;"><span id="connDot" class="dot"></span>در حال اتصال به سرور سروش...</div>
+          <div style="font-weight:bold; font-size:14px; color:var(--blue-bright);">Fonex server</div>
+          <div id="connStatus" class="small"><span id="connDot" class="dot"></span>در حال اتصال به سرور...</div>
         </div>
-        <div class="server-url-pill">
-          سرور: <span dir="ltr" id="serverUrlLabel">https://soroush-panel.onrender.com</span>
-        </div>
+        <div class="small" dir="ltr">پینگ: <b id="pingVal" style="color:var(--blue-bright);">-</b> | CPU: <b id="cpuVal">-</b>% | RAM: <b id="ramVal">-</b>%</div>
       </div>
 
-      <label style="margin-top:10px;">آدرس سرور Render:</label>
-      <div class="row" style="margin-top:0;">
-        <input id="serverUrlInp" type="text" dir="ltr" placeholder="https://soroush-panel.onrender.com" style="flex:1;" />
-        <button type="button" class="mini btn-blue" onclick="applyServerUrl()">ذخیره</button>
-        <button type="button" class="mini btn-dark" onclick="resetServerUrl()">پیش‌فرض</button>
-      </div>
-      <div id="serverUrlMsg" class="small"></div>
+      <div class="small" style="margin-top:6px;">سرور: <span dir="ltr" style="color:var(--blue-bright);">https://soro-32h1.onrender.com</span></div>
 
-      <div class="telemetry-strip">
-        <div class="tel-cell">
-          <span class="tel-label">PING // RTT</span>
-          <span class="tel-val-wrap"><b id="pingVal">-</b></span>
-          <div class="tel-bar"><span id="pingBar" style="width:24%;"></span></div>
-        </div>
-        <div class="tel-cell">
-          <span class="tel-label">SERVER CPU</span>
-          <span class="tel-val-wrap"><b id="cpuVal">-</b>%</span>
-          <div class="tel-bar"><span id="cpuBar" style="width:16%;"></span></div>
-        </div>
-        <div class="tel-cell">
-          <span class="tel-label">MEMORY RAM</span>
-          <span class="tel-val-wrap"><b id="ramVal">-</b>%</span>
-          <div class="tel-bar"><span id="ramBar" style="width:28%;"></span></div>
-        </div>
-      </div>
-
-      <div class="grid-3" style="margin-top:10px;">
+      <div class="grid-3" style="margin-top:8px;">
         <div class="stat"><div id="runCnt" class="v">0</div><div class="k">فعال روی سرور</div></div>
         <div class="stat"><div id="okCnt" class="v">0</div><div class="k">ارسال موفق</div></div>
-        <div class="stat"><div id="fwdCnt" class="v">0</div><div class="k">فوروارد فعال</div></div>
+        <div class="stat"><div id="remCnt" class="v">0</div><div class="k">باقی‌مانده کل</div></div>
       </div>
     </div>
 
-    <div class="box box-light-blue">
+    <div class="box box-light">
       <h3 class="panel-title">اتصال اکانت سروش به سرور</h3>
       <label>شماره تلفن:</label>
       <div class="row" style="margin-top:0;">
         <input id="phoneInp" type="text" placeholder="+98912..." dir="ltr" style="flex:1;" />
-        <button id="sendPhoneBtn" class="btn-blue" onclick="sendPhone()">ارسال کد</button>
+        <button id="sendPhoneBtn" onclick="sendPhone()">ارسال کد</button>
       </div>
-      <div id="codeWrap" style="display:none; margin-top:8px;">
+      <div id="codeWrap" style="display:none; margin-top:6px;">
         <label>کد تایید:</label>
         <div class="row" style="margin-top:0;">
           <input id="codeInp" type="text" placeholder="کد را وارد کنید" dir="ltr" style="flex:1;" />
-          <button id="verifyCodeBtn" class="btn-dark" onclick="verifyCode()">تایید کد</button>
+          <button id="verifyCodeBtn" class="btn-navy" onclick="verifyCode()">تایید کد</button>
         </div>
       </div>
       <div id="authMsg" class="small">-</div>
-      <div class="small" style="margin-top:10px; font-weight:800; color:var(--ink-dark);">اکانت‌های ثبت‌شده:</div>
+      <div class="small" style="margin-top:8px; font-weight:bold; color:var(--ink);">اکانت‌های ثبت‌شده:</div>
       <div id="accList"><div class="small">اکانتی ثبت نشده است.</div></div>
     </div>
 
@@ -616,9 +106,9 @@
         <button type="button" id="tabForward" class="top-tab" onclick="setMode('forward')">فوروارد</button>
       </div>
 
-      <div class="row" style="margin-top:10px;">
-        <button type="button" class="mini btn-dark" onclick="fetchChats('group')">دریافت گروه</button>
-        <button type="button" class="mini btn-dark" onclick="fetchChats('private')">دریافت شخصی</button>
+      <div class="row" style="margin-top:8px;">
+        <button type="button" class="mini btn-navy" onclick="fetchChats('group')">دریافت گروه</button>
+        <button type="button" class="mini btn-navy" onclick="fetchChats('private')">دریافت شخصی</button>
       </div>
       <div id="chatsBox" class="chat-list"></div>
 
@@ -627,16 +117,16 @@
         <input id="spamTargetInp" type="text" placeholder="گروه یا پی‌وی را انتخاب یا وارد کنید" />
         <div class="row" style="justify-content:space-between;">
           <label style="margin:0;">متن‌ها:</label>
-          <button type="button" class="mini btn-dark" onclick="addTextField('spamTextsList')">+ افزودن متن جدید</button>
+          <button type="button" class="mini btn-navy" onclick="addTextField('spamTextsList')">+ متن جدید</button>
         </div>
         <div id="spamTextsList"><textarea class="txt-box" placeholder="متن را وارد کنید..."></textarea></div>
         <div class="row">
-          <div style="flex:1;"><label>فاصله زمانی (ثانیه):</label><input id="spamSecInp" type="number" value="2" min="0.1" step="0.1" /></div>
-          <div style="flex:1;"><label>تعداد کل (0 = نامحدود):</label><input id="spamMaxInp" type="number" value="100" min="0" /></div>
+          <div style="flex:1;"><label>فاصله هر پیام (ثانیه، حداقل 1):</label><input id="spamSecInp" type="number" value="2" min="1" step="0.5" /></div>
+          <div style="flex:1;"><label>تعداد کل (0 = نامحدود):</label><input id="spamMaxInp" type="number" value="1000" min="0" /></div>
         </div>
-        <div class="row" style="margin-top:10px;">
-          <button type="button" class="btn-blue" style="flex:1;" onclick="addSpamJob()">شروع ارسال پیام</button>
-          <button type="button" class="btn-dark" onclick="resetSpamForm()">فرم جدید</button>
+        <div class="row" style="margin-top:8px;">
+          <button type="button" style="flex:1;" onclick="addSpamJob()">شروع ارسال پیام</button>
+          <button type="button" class="btn-navy" onclick="resetSpamForm()">فرم جدید</button>
         </div>
         <div id="spamMsg" class="small"></div>
       </div>
@@ -647,24 +137,24 @@
         <label>لینک پیام سروش پلاس:</label>
         <div class="row">
           <input id="fwdLinkInp" type="text" placeholder="https://splus.ir/..." dir="ltr" style="flex:1;" />
-          <button type="button" class="mini btn-blue" onclick="findFwdMsg()">پیدا کردن پیام</button>
+          <button type="button" class="mini" onclick="findFwdMsg()">پیدا کردن پیام</button>
         </div>
         <div id="fwdPreview" class="preview-box">
           <div><b>چت:</b> <span id="fwdChatName">-</span> (<span id="fwdChatId">-</span>) | <b>پیام:</b> #<span id="fwdMsgId">-</span></div>
-          <label>محتوای پیام (قابل ویرایش قبل از تایید):</label>
+          <label>محتوای پیام:</label>
           <textarea id="fwdMsgText" class="txt-box"></textarea>
           <div class="row">
-            <button type="button" class="mini btn-blue" onclick="confirmFwdMsg()">تایید محتوای پیام</button>
+            <button type="button" class="mini" onclick="confirmFwdMsg()">تایید محتوای پیام</button>
             <span id="fwdConfirmStatus" class="ok-txt" style="margin-top:0; color:var(--blue-bright);"></span>
           </div>
         </div>
         <div class="row">
-          <div style="flex:1;"><label>فاصله زمانی (ثانیه):</label><input id="fwdSecInp" type="number" value="2" min="0.1" step="0.1" /></div>
-          <div style="flex:1;"><label>تعداد کل (0 = نامحدود):</label><input id="fwdMaxInp" type="number" value="0" min="0" /></div>
+          <div style="flex:1;"><label>فاصله هر پیام (ثانیه، حداقل 1):</label><input id="fwdSecInp" type="number" value="2" min="1" step="0.5" /></div>
+          <div style="flex:1;"><label>تعداد کل (0 = نامحدود):</label><input id="fwdMaxInp" type="number" value="1000" min="0" /></div>
         </div>
-        <div class="row" style="margin-top:10px;">
-          <button type="button" class="btn-blue" style="flex:1;" onclick="addForwardJob()">شروع فوروارد</button>
-          <button type="button" class="btn-dark" onclick="resetForwardForm()">فرم جدید</button>
+        <div class="row" style="margin-top:8px;">
+          <button type="button" style="flex:1;" onclick="addForwardJob()">شروع فوروارد</button>
+          <button type="button" class="btn-navy" onclick="resetForwardForm()">فرم جدید</button>
         </div>
         <div id="fwdMsg" class="small"></div>
       </div>
@@ -678,52 +168,14 @@
     <div class="box">
       <div class="row" style="justify-content:space-between; margin-top:0;">
         <h3 class="panel-title" style="border-bottom:0; margin-bottom:0; padding-bottom:0;">ترمینال زنده سرور</h3>
-        <button type="button" class="mini btn-dark" onclick="clearServerLogs()">پاک کردن ترمینال</button>
+        <button type="button" class="mini btn-navy" onclick="clearServerLogs()">پاک کردن</button>
       </div>
-      <div class="terminal-wrap">
-        <div class="terminal-head">
-          <div class="term-dots"><span></span><span></span><span></span></div>
-          <div class="term-tag">stdout // soroush-blue.log</div>
-        </div>
-        <div id="serverTerminal" class="terminal-box">[boot] connecting terminal...</div>
-      </div>
+      <div id="serverTerminal" class="terminal-box">[boot] connecting terminal...</div>
     </div>
   </div>
 
   <script>
-    const DEFAULT_SERVER_URL = "https://soroush-panel.onrender.com";
-    const STORAGE_KEY = "soroush_blue_server_url";
-
-    function normalizeServerUrl(raw) {
-      let s = String(raw || "").trim();
-      if (!s) return DEFAULT_SERVER_URL;
-      if (!/^https?:\/\//i.test(s)) s = "https://" + s;
-      return s.replace(/\/+$/, "");
-    }
-
-    let API_BASE = normalizeServerUrl(localStorage.getItem(STORAGE_KEY) || DEFAULT_SERVER_URL);
-
-    function syncServerUrlUi(msg) {
-      document.getElementById("serverUrlLabel").innerText = API_BASE;
-      document.getElementById("serverUrlInp").value = API_BASE;
-      if (msg !== undefined) document.getElementById("serverUrlMsg").innerText = msg;
-    }
-
-    async function applyServerUrl() {
-      API_BASE = normalizeServerUrl(document.getElementById("serverUrlInp").value.trim());
-      localStorage.setItem(STORAGE_KEY, API_BASE);
-      syncServerUrlUi(`سرور روی ${API_BASE} تنظیم شد.`);
-      await pollState();
-    }
-
-    async function resetServerUrl() {
-      API_BASE = DEFAULT_SERVER_URL;
-      localStorage.setItem(STORAGE_KEY, API_BASE);
-      syncServerUrlUi(`به پیش‌فرض (${DEFAULT_SERVER_URL}) برگشت.`);
-      await pollState();
-    }
-
-    syncServerUrlUi("");
+    const API_BASE = "https://soro-32h1.onrender.com";
 
     let mode = "spam";
     let isPolling = false;
@@ -733,15 +185,6 @@
 
     function esc(s) {
       return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    }
-
-    function updateBars(pingStr, cpuStr, ramStr) {
-      const p = parseFloat(String(pingStr).replace(/[^\d.]/g, "")) || 25;
-      const c = parseFloat(String(cpuStr).replace(/[^\d.]/g, "")) || 10;
-      const r = parseFloat(String(ramStr).replace(/[^\d.]/g, "")) || 20;
-      document.getElementById("pingBar").style.width = Math.min(100, Math.max(8, Math.round((p / 400) * 100))) + "%";
-      document.getElementById("cpuBar").style.width = Math.min(100, Math.max(6, Math.round(c))) + "%";
-      document.getElementById("ramBar").style.width = Math.min(100, Math.max(8, Math.round(r))) + "%";
     }
 
     async function api(path) {
@@ -799,7 +242,7 @@
           document.getElementById("codeInp").focus();
         }
       } catch (e) {
-        document.getElementById("authMsg").innerText = "خطا در ارتباط با سرور برای ارسال کد.";
+        document.getElementById("authMsg").innerText = "خطا در ارسال کد.";
       } finally {
         btn.disabled = false;
       }
@@ -820,7 +263,7 @@
           document.getElementById("codeWrap").style.display = "none";
         }
       } catch (e) {
-        document.getElementById("authMsg").innerText = "خطا در تایید کد از سرور.";
+        document.getElementById("authMsg").innerText = "خطا در تایید کد.";
       } finally {
         btn.disabled = false;
       }
@@ -859,7 +302,7 @@
     function resetSpamForm() {
       document.getElementById("spamTargetInp").value = "";
       resetSingleFieldList("spamTextsList", "متن را وارد کنید...");
-      document.getElementById("spamMaxInp").value = "100";
+      document.getElementById("spamMaxInp").value = "1000";
       document.getElementById("spamMsg").innerText = "فرم آماده است.";
     }
 
@@ -867,7 +310,7 @@
       document.getElementById("fwdTargetInp").value = "";
       document.getElementById("fwdLinkInp").value = "";
       document.getElementById("fwdMsgText").value = "";
-      document.getElementById("fwdMaxInp").value = "0";
+      document.getElementById("fwdMaxInp").value = "1000";
       document.getElementById("fwdPreview").style.display = "none";
       document.getElementById("fwdConfirmStatus").innerText = "";
       fwdConfirmed = false;
@@ -900,7 +343,7 @@
     async function addSpamJob() {
       const msgEl = document.getElementById("spamMsg");
       const target = document.getElementById("spamTargetInp").value.trim();
-      const delaySec = Math.max(0.1, Number(document.getElementById("spamSecInp").value || 2));
+      const delaySec = Math.max(1.0, Number(document.getElementById("spamSecInp").value || 2));
       const maxCount = Math.max(0, Number(document.getElementById("spamMaxInp").value || 0));
       const texts = collectTexts("spamTextsList");
       if (!target || !texts.length) { msgEl.innerText = "مقصد و متن را وارد کنید."; return; }
@@ -913,7 +356,7 @@
       const msgEl = document.getElementById("fwdMsg");
       const target = document.getElementById("fwdTargetInp").value.trim();
       const linkVal = document.getElementById("fwdLinkInp").value.trim();
-      const delaySec = Math.max(0.1, Number(document.getElementById("fwdSecInp").value || 2));
+      const delaySec = Math.max(1.0, Number(document.getElementById("fwdSecInp").value || 2));
       const maxCount = Math.max(0, Number(document.getElementById("fwdMaxInp").value || 0));
       if (!target || !linkVal) { msgEl.innerText = "مقصد و لینک را وارد کنید."; return; }
       if (!fwdConfirmed) { msgEl.innerText = "ابتدا پیام را پیدا و تایید کنید."; return; }
@@ -941,12 +384,17 @@
       document.getElementById("pingVal").innerText = lastState.ping || "-";
       document.getElementById("cpuVal").innerText = lastState.cpu ?? "-";
       document.getElementById("ramVal").innerText = lastState.ram ?? "-";
-      updateBars(lastState.ping, lastState.cpu, lastState.ram);
-
       document.getElementById("authMsg").innerText = lastState.auth_msg || "";
+
+      const totalRem = jobs.reduce((s, j) => {
+        const mc = Number(j.max_count || 0);
+        const oc = Number(j.ok || 0);
+        return s + (mc > 0 ? Math.max(0, mc - oc) : 0);
+      }, 0);
+
       document.getElementById("runCnt").innerText = jobs.filter(j => j.running).length;
       document.getElementById("okCnt").innerText = jobs.reduce((s, j) => s + (Number(j.ok) || 0), 0);
-      document.getElementById("fwdCnt").innerText = jobs.filter(j => j.running && j.mode === "forward").length;
+      document.getElementById("remCnt").innerText = totalRem;
 
       document.getElementById("accList").innerHTML = !accs.length
         ? '<div class="small">اکانتی ثبت نشده است.</div>'
@@ -956,7 +404,7 @@
               <div class="row" style="justify-content:space-between; margin-top:0;">
                 <div><b>${esc(a.name || a.phone || a.key)}</b> <span class="small" dir="ltr">${esc(a.phone || "")}</span></div>
                 <div class="row" style="margin-top:0;">
-                  ${!isAct ? `<button type="button" class="mini btn-blue" onclick="switchAcc('${esc(a.key)}')">انتخاب</button>` : `<span class="ok-txt" style="margin-top:0;">فعال</span>`}
+                  ${!isAct ? `<button type="button" class="mini" onclick="switchAcc('${esc(a.key)}')">انتخاب</button>` : `<span class="ok-txt" style="margin-top:0;">فعال</span>`}
                   <button type="button" class="mini btn-red" onclick="delAcc(${idx})">حذف</button>
                 </div>
               </div>
@@ -975,7 +423,7 @@
               <div class="row" style="justify-content:space-between; margin-top:0;">
                 <div><b>#${esc(j.id)} [${modeLabel}]</b> — ${esc(j.acc_label || j.acc_key)}</div>
                 <div class="row" style="margin-top:0;">
-                  <button type="button" class="mini ${j.running ? "btn-warn" : "btn-blue"}" onclick="ctrlJob('${esc(j.id)}','toggle')">${j.running ? "توقف" : "ادامه"}</button>
+                  <button type="button" class="mini ${j.running ? "btn-warn" : ""}" onclick="ctrlJob('${esc(j.id)}','toggle')">${j.running ? "توقف" : "ادامه"}</button>
                   <button type="button" class="mini btn-red" onclick="ctrlJob('${esc(j.id)}','delete')">حذف</button>
                 </div>
               </div>
@@ -1012,7 +460,7 @@
     }
 
     pollState();
-    setInterval(pollState, 1500);
+    setInterval(pollState, 2000);
   </script>
 </body>
 </html>
