@@ -73,6 +73,7 @@
       </div>
 
       <div class="small" style="margin-top:6px;">سرور: <span dir="ltr" style="color:var(--blue-bright);">https://soro-32h1.onrender.com</span></div>
+      <div class="small" style="margin-top:4px;">اکانت فعال فعلی: <b id="activeAccBadge" style="color:var(--blue-bright);">هیچ‌کدام</b></div>
 
       <div class="grid-3" style="margin-top:8px;">
         <div class="stat"><div id="runCnt" class="v">0</div><div class="k">فعال روی سرور</div></div>
@@ -82,8 +83,8 @@
     </div>
 
     <div class="box box-light">
-      <h3 class="panel-title">اتصال اکانت سروش به سرور</h3>
-      <label>شماره تلفن:</label>
+      <h3 class="panel-title">اتصال و مدیریت اکانت‌های سروش</h3>
+      <label>شماره تلفن (برای افزودن اکانت جدید یا قبلی):</label>
       <div class="row" style="margin-top:0;">
         <input id="phoneInp" type="text" placeholder="+98912..." dir="ltr" style="flex:1;" />
         <button id="sendPhoneBtn" onclick="sendPhone()">ارسال کد</button>
@@ -259,8 +260,10 @@
         const out = await api("/api/verify_code?code=" + encodeURIComponent(c));
         document.getElementById("authMsg").innerText = out.msg || out.auth_msg || "";
         if (out.ok) {
+          document.getElementById("phoneInp").value = "";
           document.getElementById("codeInp").value = "";
           document.getElementById("codeWrap").style.display = "none";
+          document.getElementById("chatsBox").innerHTML = "";
         }
       } catch (e) {
         document.getElementById("authMsg").innerText = "خطا در تایید کد.";
@@ -271,22 +274,39 @@
     }
 
     async function switchAcc(key) {
-      await api("/api/switch_account?key=" + encodeURIComponent(key));
+      if (!key) return;
+      const res = await api("/api/switch_account?key=" + encodeURIComponent(key));
+      if (res && res.ok) {
+        lastState.active_acc_key = res.active_acc_key || key;
+        document.getElementById("chatsBox").innerHTML = "";
+        document.getElementById("spamTargetInp").value = "";
+        document.getElementById("fwdTargetInp").value = "";
+      }
       await pollState();
     }
 
-    async function delAcc(idx) {
-      await api("/api/del_account?index=" + encodeURIComponent(idx));
+    async function delAcc(key, idx) {
+      const q = key ? `key=${encodeURIComponent(key)}` : `index=${encodeURIComponent(idx)}`;
+      const res = await api(`/api/del_account?${q}`);
+      if (res && res.active_acc_key !== undefined) {
+        lastState.active_acc_key = res.active_acc_key;
+        document.getElementById("chatsBox").innerHTML = "";
+      }
       await pollState();
     }
 
     async function fetchChats(kind) {
+      const accKey = lastState.active_acc_key || "";
       const box = document.getElementById("chatsBox");
-      box.innerHTML = '<span class="small">در حال دریافت...</span>';
+      if (!accKey) {
+        box.innerHTML = '<span class="small">ابتدا یک اکانت انتخاب یا متصل کنید</span>';
+        return;
+      }
+      box.innerHTML = '<span class="small">در حال دریافت لیست اکانت فعال...</span>';
       try {
-        const arr = await api(`/api/groups?acc_key=${encodeURIComponent(lastState.active_acc_key || "")}&kind=${encodeURIComponent(kind)}`);
+        const arr = await api(`/api/groups?acc_key=${encodeURIComponent(accKey)}&kind=${encodeURIComponent(kind)}`);
         if (!Array.isArray(arr) || !arr.length) {
-          box.innerHTML = '<span class="small">موردی یافت نشد</span>';
+          box.innerHTML = '<span class="small">موردی برای این اکانت یافت نشد</span>';
           return;
         }
         box.innerHTML = arr.slice(0, 35).map(ch => {
@@ -342,26 +362,30 @@
 
     async function addSpamJob() {
       const msgEl = document.getElementById("spamMsg");
+      const accKey = lastState.active_acc_key || "";
       const target = document.getElementById("spamTargetInp").value.trim();
       const delaySec = Math.max(1.0, Number(document.getElementById("spamSecInp").value || 2));
       const maxCount = Math.max(0, Number(document.getElementById("spamMaxInp").value || 0));
       const texts = collectTexts("spamTextsList");
+      if (!accKey) { msgEl.innerText = "ابتدا یک اکانت انتخاب یا متصل کنید."; return; }
       if (!target || !texts.length) { msgEl.innerText = "مقصد و متن را وارد کنید."; return; }
-      const out = await api(`/api/add_job?mode=spam&acc_key=${encodeURIComponent(lastState.active_acc_key || "")}&targets=${encodeURIComponent(target)}&delay_sec=${encodeURIComponent(delaySec)}&max_count=${encodeURIComponent(maxCount)}&texts=${encodeURIComponent(JSON.stringify(texts))}`);
+      const out = await api(`/api/add_job?mode=spam&acc_key=${encodeURIComponent(accKey)}&targets=${encodeURIComponent(target)}&delay_sec=${encodeURIComponent(delaySec)}&max_count=${encodeURIComponent(maxCount)}&texts=${encodeURIComponent(JSON.stringify(texts))}`);
       msgEl.innerText = out.msg || "ثبت شد.";
       await pollState();
     }
 
     async function addForwardJob() {
       const msgEl = document.getElementById("fwdMsg");
+      const accKey = lastState.active_acc_key || "";
       const target = document.getElementById("fwdTargetInp").value.trim();
       const linkVal = document.getElementById("fwdLinkInp").value.trim();
       const delaySec = Math.max(1.0, Number(document.getElementById("fwdSecInp").value || 2));
       const maxCount = Math.max(0, Number(document.getElementById("fwdMaxInp").value || 0));
+      if (!accKey) { msgEl.innerText = "ابتدا یک اکانت انتخاب یا متصل کنید."; return; }
       if (!target || !linkVal) { msgEl.innerText = "مقصد و لینک را وارد کنید."; return; }
       if (!fwdConfirmed) { msgEl.innerText = "ابتدا پیام را پیدا و تایید کنید."; return; }
       const payload = document.getElementById("fwdMsgText").value.trim() || fwdMeta.text || "";
-      const out = await api(`/api/add_job?mode=forward&acc_key=${encodeURIComponent(lastState.active_acc_key || "")}&targets=${encodeURIComponent(target)}&delay_sec=${encodeURIComponent(delaySec)}&max_count=${encodeURIComponent(maxCount)}&link=${encodeURIComponent(linkVal)}&source_chat=${encodeURIComponent(fwdMeta.chat_id)}&msg_id=${encodeURIComponent(fwdMeta.msg_id)}&payload=${encodeURIComponent(payload)}`);
+      const out = await api(`/api/add_job?mode=forward&acc_key=${encodeURIComponent(accKey)}&targets=${encodeURIComponent(target)}&delay_sec=${encodeURIComponent(delaySec)}&max_count=${encodeURIComponent(maxCount)}&link=${encodeURIComponent(linkVal)}&source_chat=${encodeURIComponent(fwdMeta.chat_id)}&msg_id=${encodeURIComponent(fwdMeta.msg_id)}&payload=${encodeURIComponent(payload)}`);
       msgEl.innerText = out.msg || "ثبت شد.";
       await pollState();
     }
@@ -380,6 +404,12 @@
       const accs = Array.isArray(lastState.accounts) ? lastState.accounts : [];
       const jobs = Array.isArray(lastState.jobs) ? lastState.jobs : [];
       const logs = Array.isArray(lastState.server_logs) ? lastState.server_logs : [];
+      const activeKey = lastState.active_acc_key || "";
+
+      const activeObj = accs.find(a => a.key === activeKey);
+      document.getElementById("activeAccBadge").innerText = activeObj
+        ? `${activeObj.name || activeObj.phone || activeObj.key} (${activeObj.phone || ""})`
+        : "هیچ‌کدام";
 
       document.getElementById("pingVal").innerText = lastState.ping || "-";
       document.getElementById("cpuVal").innerText = lastState.cpu ?? "-";
@@ -399,13 +429,18 @@
       document.getElementById("accList").innerHTML = !accs.length
         ? '<div class="small">اکانتی ثبت نشده است.</div>'
         : accs.map((a, idx) => {
-            const isAct = a.active || a.key === lastState.active_acc_key;
+            const isAct = a.key === activeKey;
             return `<div class="item ${isAct ? "active-acc" : ""}">
               <div class="row" style="justify-content:space-between; margin-top:0;">
-                <div><b>${esc(a.name || a.phone || a.key)}</b> <span class="small" dir="ltr">${esc(a.phone || "")}</span></div>
+                <div>
+                  <b>${esc(a.name || a.phone || a.key)}</b>
+                  <span class="small" dir="ltr">${esc(a.phone || "")}</span>
+                </div>
                 <div class="row" style="margin-top:0;">
-                  ${!isAct ? `<button type="button" class="mini" onclick="switchAcc('${esc(a.key)}')">انتخاب</button>` : `<span class="ok-txt" style="margin-top:0;">فعال</span>`}
-                  <button type="button" class="mini btn-red" onclick="delAcc(${idx})">حذف</button>
+                  ${!isAct
+                    ? `<button type="button" class="mini" onclick="switchAcc('${esc(a.key)}')">سوییچ</button>`
+                    : `<span class="ok-txt" style="margin-top:0;">فعال</span>`}
+                  <button type="button" class="mini btn-red" onclick="delAcc('${esc(a.key)}', ${idx})">حذف</button>
                 </div>
               </div>
             </div>`;
